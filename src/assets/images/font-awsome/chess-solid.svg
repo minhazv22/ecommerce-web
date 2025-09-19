@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="640" height="480" viewBox="0 0 640 480" xml:space="preserve">
+<desc>Created with Fabric.js 3.6.3</desc>
+<defs>
+</defs>
+<g transform="matrix(0.88 0 0 0.88 321.88 240.38)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(112,112,112); fill-rule: nonzero; opacity: 1;"  transform=" translate(-256, -256)" d="M 74 208 H 64 a 16 16 0 0 0 -16 16 v 16 a 16 16 0 0 0 16 16 h 15.94 A 535.78 535.78 0 0 1 64 384 h 128 a 535.78 535.78 0 0 1 -15.94 -128 H 192 a 16 16 0 0 0 16 -16 v -16 a 16 16 0 0 0 -16 -16 h -10 l 33.89 -90.38 a 16 16 0 0 0 -15 -21.62 H 144 V 64 h 24 a 8 8 0 0 0 8 -8 V 40 a 8 8 0 0 0 -8 -8 h -24 V 8 a 8 8 0 0 0 -8 -8 h -16 a 8 8 0 0 0 -8 8 v 24 H 88 a 8 8 0 0 0 -8 8 v 16 a 8 8 0 0 0 8 8 h 24 v 32 H 55.09 a 16 16 0 0 0 -15 21.62 z m 173.16 251.58 L 224 448 v -16 a 16 16 0 0 0 -16 -16 H 48 a 16 16 0 0 0 -16 16 v 16 L 8.85 459.58 A 16 16 0 0 0 0 473.89 V 496 a 16 16 0 0 0 16 16 h 224 a 16 16 0 0 0 16 -16 v -22.11 a 16 16 0 0 0 -8.84 -14.31 z m 92.77 -157.78 l -3.29 82.2 h 126.72 l -3.29 -82.21 l 24.6 -20.79 A 32 32 0 0 0 496 256.54 V 198 a 6 6 0 0 0 -6 -6 h -26.38 a 6 6 0 0 0 -6 6 v 26 h -24.71 v -26 a 6 6 0 0 0 -6 -6 H 373.1 a 6 6 0 0 0 -6 6 v 26 h -24.71 v -26 a 6 6 0 0 0 -6 -6 H 310 a 6 6 0 0 0 -6 6 v 58.6 a 32 32 0 0 0 11.36 24.4 z M 384 304 a 16 16 0 0 1 32 0 v 32 h -32 z m 119.16 155.58 L 480 448 v -16 a 16 16 0 0 0 -16 -16 H 336 a 16 16 0 0 0 -16 16 v 16 l -23.15 11.58 a 16 16 0 0 0 -8.85 14.31 V 496 a 16 16 0 0 0 16 16 h 192 a 16 16 0 0 0 16 -16 v -22.11 a 16 16 0 0 0 -8.84 -14.31 z" stroke-linecap="round" />
+</g>
+</svg>

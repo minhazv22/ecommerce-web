@@ -1,0 +1,219 @@
+<header id="header">
+  <div class="page-header-container">
+    <div class="container">
+      <a class="skip-link menu-icon box-mobile" (click)="_commonService.toggleSidebar()">
+        <span class="icon"></span><span class="icon"></span><span class="icon"></span>
+      </a>
+      <a class="logo" routerLink="/">
+        <img src="../../../assets/images/Books&Read-1.svg" height="66" width="220" alt="books and reads" class="large">
+        <img src="../../../assets/images/Book&Read-small.png" alt="books and reads" class="small">
+      </a>
+      <div class="header-minicart">
+        <div style="float: right;">
+          <a class="book" routerLink="/">
+            <img src="../../../assets/images/1-02.png" alt="books and reads" class="large">
+          </a>
+        </div>
+        <a class="account box-mobile" title="My Account" routerLink="customer/account/">My Account</a>
+        <!-- href="#header-cart" -->
+        <a routerLink="/cart/checkout/" class="skip-cart" title="Shopping Bag">
+          <span class="icon">
+            <i class="las la-bell" style="color:brown"></i>
+            <span class="count">{{cartService.cartLength}}</span>
+          </span>
+          <span class="count-cart">
+            Shopping Bag</span>
+        </a>
+        <div id="header-cart" [ngClass]="{'active': _commonService.toggleCart}"  class="header-cart">
+          <div class="minicart-wrapper">
+            <div class="block-subtitle">
+              <div id="minicart-error-message" class="minicart-message"></div>
+              <div id="minicart-success-message" class="minicart-message"></div>
+              <h3 class="title">
+                Your Cart
+                <span>({{cartService.cartLength}} {{cartService.cartLength>1?'items':'item'}})</span>
+              </h3>
+              <a class="close toggle-minicart" href="javascript:void(0)" (click)="_commonService.toggleCart=false"
+                title="Close">×</a>
+            </div>
+            <p class="empty" *ngIf="cartService.cartLength==0">You have no items in your shopping Bag.</p>
+            <!-- start -->
+
+            <ul id="cart-sidebar" class="mini-products-list" *ngIf="cartService.cartLength>0">
+              <li class="item odd" xmlns="http://www.w3.org/1999/html"
+                *ngFor="let item of cartService.cartItem;let index=index">
+                <a href="bookamd read/harry-potter-and-the-goblet-of-fire-reissue-9143.html"
+                  title="{{ item.title }}" class="product-image"><img src="{{ item.image }}"
+                    alt="HARRY POTTER AND THE GOBLET OF FIRE (REISSUE)"></a>
+                <div class="product-details">
+                  <p class="product-name"><a
+                      href="bookamd read/harry-potter-and-the-goblet-of-fire-reissue-9143.html">{{ item.name }}</a>
+                  </p>
+                  <div class="info-wrapper">
+                    <div class="cart-price">
+                      <div class="price-box">
+                        <p class="special-price"><span class="price"> {{
+                           item.discount_type==='flat'?
+                           (item.price-item.discount) :
+                           item.price-(item.price*(item.discount/100))
+                        }} tk</span></p>
+                        <p class="old-price"><span class="price">{{ item.price }}</span></p>
+                      </div>
+                    </div>
+                    <div class="qty-wrapper">
+                      <div class="qty-custom style1">
+                        <input type="button" data-item-id="1128016" (click)="IncDecQty(index,'dec')" value="-"class="update_qty btn_minus" id="dec_qty_1128016">
+                        <input type="number"  (change)="onChangeEvent(index,$event)"  class="qty cart-item-quantity input-text" [value]="item.quantity" name="">
+                        <input data-item-id="1128016" type="button" (click)="IncDecQty(index,'inc')" value="+"
+                          class="update_qty btn_plus" id="inc_qty_1128016">
+                      </div>
+                      <button id="qbutton-1128016" data-item-id="1128016" disabled="disabled" data-update=""
+                        data-cart-item-update="" class="button quantity-button">
+                        ok </button>
+                    </div>
+                    <div class="actions">
+                      <!-- <a href="bookamd read/wishlist/index/add/product/119368/form_key/5jGkZLqellnrwWim/"
+                        class="link-wishlist use-ajax">Move to wishlist</a> -->
+
+                      <a title="Remove This Item"
+                        data-confirm="Are you sure you would like to remove this item from the shopping cart?"
+                        class="remove" (click)="removeItem(index)">
+                        Remove Item </a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+            <!-- end -->
+            <div class="bottom-content">
+              <div class="subtotal">
+                <span class="label">
+                  There are <span>{{ cartService.cartLength }}</span> items </span>
+                <span class="price">{{ cartService.gTotal.toFixed([2]) }}</span> </div>
+              <div class="minicart-actions">
+                <a title="Check out" class="button checkout-button button-with-arrow"
+                 routerLink='/mastercheckout'>
+                  <span>Check out</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="box-search">
+        <form [formGroup]="searchForm" id="search_mini_form" class="search-input search_mini_form">
+          <div class="form-search">
+            <div class="input-box">
+              <mat-form-field class="example-full-width" appearance="fill">
+              <input id="search" type="text" (input)="inputBox($event)" placeholder="search using book name author name or Isbn Number"
+              matInput
+              [formControl]="myControl"
+              [matAutocomplete]="auto" formControlName="searchValue"  [value]="searchString" class="input-text search-input" autocomplete="off">
+                <mat-autocomplete #auto="matAutocomplete">
+                  <mat-option  *ngFor="let book of  books" (click)="getFiltersData(book.slug,book.name,'book',book.isbn_number)">
+                    {{book.name}}
+                  </mat-option>
+                  <mat-option  *ngFor="let author of  authors" (click)="getFiltersData(author.uuid,author.name,'author')">
+                    {{author.name}}(author)
+                  </mat-option>
+                  <mat-option  *ngIf="authors.length==0&& books.length==0 && searchString!=''">
+                   <p> No Matches found</p> 
+                  </mat-option>
+                </mat-autocomplete>
+               
+              </mat-form-field>
+            </div>
+            <div class="nav-search-in">
+              <!--<span class="category-fake UI-CATEGORY-TEXT">All</span>
+                         <span class="nav-down-arrow"></span>-->
+              <div class="choose_tyle">
+                <select id="ptype" name="ptype" class="category hide UI-CATEGORY">
+                  <option value="0">All</option>
+                  <option value="686">
+                    Book
+                  </option>
+                  <option value="682">
+                    Magazine
+                  </option>
+                  <option value="683">
+                    Lifestyle Product
+                  </option>
+                  <option value="758">
+                    Special Order
+                  </option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" (click)="searchBookAuthor()" title="Search" class="button search-button"><span><span>Search</span></span></button>
+            <div id="search_autocomplete" class="search-autocomplete"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="header-bottom">
+    <!-- top menu -->
+    <div class="menu-top">
+      <div class="container">
+        <div class="skip-content" id="header-menu">
+          <div  style="margin-top:-10px;" class="account-menu">
+          </div>
+          <nav class="nav">
+            <ol  class="nav-primary has-wrap">
+              <li  class="level0 nav-1 first active parent">
+                <a routerLink="/english-book" href="foreign-books.html" (mouseover)="hoveractive()" (click)="changehover()"  class="level0 has-children"><span class="nav-wrap">English Books</span></a>
+                <div  *ngIf="menuget" class="menu-content">
+                  <div class="sub-category">
+                    <div class="title-style6">Category</div>
+                    <ul class="level0">
+                      <li (click)="changehover()"class="subcat">
+                        <ul class="level1">
+                          <li *ngFor="let category of categories[0]" class="level1 nav-1-1 first parent"><a
+                            [routerLink]="['/english-book/'+category.slug]"class="level1 has-children">{{category.name}}</a>
+                          </li>
+                        </ul>
+                      </li>
+                      <li (click)="changehover()" class="subcat">
+                        <ul class="level1">
+                          <li *ngFor="let category of categories[1]" class="level1 nav-1-1 first parent"><a
+                            [routerLink]="['/english-book/'+category.slug]" class="level1 has-children">{{category.name}}</a>
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </li>
+              <li  class="level0 nav-2 parent">
+                <a [routerLink]="['bangla-books']"  class="level0 has-children"><span class="nav-wrap">Bangla Books</span></a>
+              </li>
+              <li  class="level0 nav-2 parent">
+                <a [routerLink]="['new-arrivals']"  class="level0 has-children"><span class="nav-wrap">New Arrivals</span></a>
+              </li>
+              <li  class="level0 nav-2 parent">
+                <a routerLink="new-release"  class="level0 has-children"><span class="nav-wrap">new Releases</span></a>
+              </li>
+              <li  class="level0 nav-2 parent">
+                <a routerLink="best-sellings"  class="level0 has-children"><span class="nav-wrap">Best Sellings</span></a>
+              </li>
+              <li  class="level0 nav-2 parent">
+                <a [routerLink]="['super-deal']"  class="level0 has-children"><span class="nav-wrap">Super Deal</span></a>
+              </li>         
+              <li  class="level0 nav-2 parent">
+                <a [routerLink]="['own-publication']"  class="level0 has-children"><span class="nav-wrap">Own Publication</span></a>
+              </li>
+              <li  class="level0 nav-2 parent">
+                <a routerLink="coming-soon"  class="level0 has-children"><span class="nav-wrap">Up Coming Books</span></a>
+              </li>
+              <li  class="level0 nav-2 parent">
+                <a routerLink="stationery"  class="level0 has-children"><span class="nav-wrap">Stationery</span></a>
+              </li>
+
+            </ol>
+          </nav>
+          <!-- Promotions -->
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

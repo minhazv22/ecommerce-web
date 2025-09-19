@@ -1,0 +1,127 @@
+<div class="footer-container">
+    <div class="top-footer">
+       <div class="container">
+          <!-- <div class="footer_pay clearfix">
+             </div> -->
+          <!-- -->
+          <div class="footer_payment_and_socials clearfix mb-2">
+             <div class="li_pay">
+                <div class="box-payment clearfix">
+                   <h3>Payment</h3>
+                   <div class="box-iconpayment">
+                    <ul>
+                     <img width="100%" height="30px" src="../../../assets/images/bkash.jpg" alt="">
+                    </ul> 
+                   </div>
+                </div>
+             </div>
+             <div class="li_pay">
+                <div class="box-sendprd">
+                   <h3>Delivery Services</h3>
+                   <div class="box-sendprdimg">
+                      <img width="100%" height="30px"  src="../../../assets/images/dss.jpg" alt="">
+                      
+                   </div>
+                </div>
+             </div>
+             <div class="li_pay">
+                <div class="box-sendprd">
+                   <h3>Follow us</h3>
+
+                   <ul>
+                     <li style="display: inline !important; font-size: 18px; "><a title="facebook" href="https://www.facebook.com/Bookandreadcom-269189474928802/" target="_blank"><img class="matclass" src="../../../assets/images/font-awsome/facebook-f-brands.svg" alt=""></a></li>
+                     <li style="display: inline !important; font-size: 18px; "><a title="youtube" href="https://www.youtube.com/channel/UCC1TsnKFDDD4yE-uILxfv0w" target="_blank" ><img class="matclass" src="../../../assets/images/font-awsome/youtube-brands.svg" alt=""></a></li>
+                     <li style="display: inline !important; font-size: 18px; "><a title="instagram" href="https://www.instagram.com/bookandreadbd/" target="_blank"><img class="matclass" src="../../../assets/images/font-awsome/instagram-brands.svg" alt=""></a> </li>
+                     <li style="display: inline !important; font-size: 18px; "><a title="linkedin" href="https://www.linkedin.com/in/book-and-read-8b717a222/" target="_blank"><img class="matclass" src="../../../assets/images/font-awsome/linkedin-in-brands.svg" alt=""></a></li>
+                     <li style="display: inline !important; font-size: 18px; "><a title="twitter" href="https://twitter.com/BookAndReadBD" target="_blank"><img class="matclass" src="../../../assets/images/font-awsome/twitter-brands.svg" alt=""></a></li>
+                  </ul>
+                   <!-- <ul>
+                      <li style="display: inline !important; font-size: 18px; "><a title="facebook" href="https://www.facebook.com/Bookandreadcom-269189474928802/" target="_blank"><i class="fa fa-facebook"></i></a></li>
+                      <li style="display: inline !important; font-size: 18px; "><a title="youtube" href="https://www.youtube.com/channel/UCgcklSKw-kKImgm5Tbod85A" target="_blank" > <i class="fa fa-youtube"></i></a></li>
+                      <li style="display: inline !important; font-size: 18px; "><a title="instagram" href="https://www.instagram.com/bookandreadbd/" target="_blank"> <i class="fa fa-instagram"></i></a> </li>
+                      <li style="display: inline !important; font-size: 18px; "><a title="linkedin" href="https://www.linkedin.com/in/book-and-read-8b717a222/" target="_blank"><i class="fa fa-linkedin"></i></a></li>
+                      <li style="display: inline !important; font-size: 18px; "><a title="twitter" href="https://twitter.com/BookAndReadBD" target="_blank"><i class="fa fa-twitter"></i></a></li>
+                   </ul> -->
+                </div>
+             </div>
+             <!-- <div class="li_pay">
+                <div class="box-sendprd">
+                   <div>
+                      <div id="Certificate-banners"><a  style="padding-left: 5px;" href="javascript:void(0);"><img style="max-width: 100%;max-height: 75px;" alt="กรมพัฒนาธุรกิจการค้า Trustmarkthai" src="https://www.trustmarkthai.com/trust_banners/bns_registered.png"> </a></div>
+                   </div>
+                </div>
+             </div> -->
+          </div>
+       </div>
+    </div>
+    <div class="footer">
+       <div class="container">
+          <div class="box-footer-link">
+             <div class="footer-links">
+                <div (click)="functionul(1)" class="box-links first">
+                   <h3>About Us</h3>
+                   <ul style="display: block;" [ngClass]="{'box-links-content': true,'fotermobile':firstul}">
+                      <li><a title="Privacy Policy" (click)="_commonService.scrollTop('top')" routerLink="/privacy-policy">Privacy Policy</a></li>
+                      <li class="last"><a title="Contact Us" (click)="_commonService.scrollTop('top')" routerLink="contact-us">Contact Us</a></li>
+                      <li class="last"><a title="Blog" (click)="_commonService.scrollTop('top')" routerLink="blog">Blog</a></li>
+                      <!-- <li class="last"><a title="Blog" (click)="_commonService.scrollTop('top')" href="https://bookandread.com/sitemap.xml">XML Sitemap</a></li> -->
+                      <li class="last"><a title="Blog" (click)="_commonService.scrollTop('top')" routerLink="sitemap">Sitemap</a></li>
+                   </ul>
+                </div>
+                <div (click)="functionul(2)" class="box-links">
+                   <h3>FAQ</h3>
+                   <ul  style="display: block;" [ngClass]="{'box-links-content': true,'fotermobile':secondul}">
+                      <li class="first"><a title="How to Order" (click)="_commonService.scrollTop('top')" routerLink="faq/how-to-order">How to Order</a></li>
+                      <li><a title="Payment Method" (click)="_commonService.scrollTop('top')"  routerLink="faq/payment-method">Payment Method</a></li>
+                      <li class="last"><a title="Delivery Policy" (click)="_commonService.scrollTop('top')" routerLink="faq/delivery-policy">Delivery Policy</a></li>
+                   </ul>
+                </div>
+                <div (click)="functionul(3)" class="box-links">
+                   <h3>Our Services</h3>
+                   <ul  style="display: block;"  [ngClass]="{'box-links-content': true,'fotermobile':thirdtul}">
+                      <li class="first"><a title="Tracking Order" (click)="_commonService.scrollTop('top')" routerLink="tracking-order">Tracking Order</a></li>
+                      <li><a title="Returning Policy" (click)="_commonService.scrollTop('top')"  routerLink="return-policy">Returning Policy</a></li>
+                      <li><a title="Refund Policy" (click)="_commonService.scrollTop('top')"  routerLink="refund-policy">Refund Policy</a></li>
+                   </ul>
+                </div>
+                <!-- <div class="box-links last">
+                   <h3>Our Websites</h3>
+                   <ul class="box-links-content">
+                      <a routerLink="" href="">BookandRead</a>
+                   </ul>
+                </div> -->
+             </div>
+             <div class="footer-right">
+                <div class="office-adress">
+                   <div class="footcontact">
+                      <h3>For more informations</h3>
+                      <p>Customer Service:&nbsp; <a class="phone" title="" href="tel:027159000 #2">01981999981</a><br></p>
+                      <p>Email:&nbsp;<a class="email">contact.bookandread@gmail.com</a></p>
+                   </div>
+                </div>
+
+                 <div class="block block-subscribe">
+                   <div class="block-title">
+                      <span>Your Trusted Online book store</span>
+                   </div>
+                   <form [formGroup]="subscriberCreateForm" (ngSubmit)="onSubmit()" >
+                      <div class="block-content">
+                         <div class="input-box">
+                            <input type="email" autocapitalize="off" autocorrect="off" spellcheck="false" formControlName="email"id="newsletter" title="Sign up for our newsletter" class="input-text required-entry validate-email" placeholder="your@email.com" onfocus="this.placeholder = ''" onblur="this.placeholder = 'your@email.com'">
+                         </div>
+                         <button type="submit" title="Subscribe" class="button"><span><span>Subscribe</span></span></button>
+                      </div>
+                   </form>
+                   <div id="subscribe-tc">
+                      <div class="tc-content">
+                        Please subscribe by adding your email address to receive discounts, promotions, and various types of offers from bookandread.com.
+                      </div>
+                   </div>
+                </div> 
+             </div>
+          </div>
+       </div>
+    </div>
+    <address class="copyright">© R&R Publications Ltd. All rights reserved.
+    </address>
+ </div>

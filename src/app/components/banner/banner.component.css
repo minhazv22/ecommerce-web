@@ -1,0 +1,54 @@
+.v-mobile-top-chart{
+    display: none;
+}
+@media screen and (max-width:480px) {
+    .v-desktop-top-chart{
+        display: none;
+    }
+    .v-mobile-top-chart{
+        display: block;
+    }
+    .banner-image-viewport{
+        height: 260px;
+    }
+    .banner-static{
+        height: 385px;
+    }
+}
+
+@media screen and (max-width:1024px) {
+    .v-desktop-top-chart{
+        display: none;
+    }
+    .v-mobile-top-chart{
+        display: block;
+    }
+    .banner-image-viewport{
+        height: 420px;
+    }
+    .banner-static{
+        height: 158px;
+    }
+}
+@media screen and (max-width: 414px) {
+    .v-desktop-top-chart{
+        display: none;
+    }
+    .v-mobile-top-chart{
+        display: block;
+    }
+    .banner-image-viewport{
+        height: 198px;
+    }
+    .banner-static{
+        height: 300px;
+    }
+}
+@media screen and (min-width: 376px) and (max-width: 414px) {
+    .v-mobile-top-chart{
+        display: block;
+        margin-top: 30px;
+    }
+
+}
+

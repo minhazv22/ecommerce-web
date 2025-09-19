@@ -1,0 +1,129 @@
+<div class="main-container col2-left-layout">
+    <div class="main">
+        <div class="breadcrumbs">
+            <ul>
+                <li class="home">
+                    <a href="/" title="Go to Home Page">Home</a>
+                    <span>/ </span>
+                </li>
+                <li class="category3076">
+                    <strong>Blog</strong>
+                </li>
+            </ul>
+        </div>
+        <div class="col-left sidebar col-left-first">
+            <div
+                class="block block-layered-nav amshopby-collapse-enabled amshopby-filters-left block-layered-nav amshopby-collapse-enabled amshopby-filters-left--no-filters">
+                <div id="layered-nav-left">
+                    <div class="sort-by box-mobile" id="sort-by-filter"></div>
+                    <div class="block-content">
+                        <p class="block-subtitle block-subtitle--filter">
+                            <span style="color: gray; font-size: 15px">Blog</span>
+                        </p> 
+                        <dl id="narrow-by-list">
+                        </dl>
+                    </div>
+                </div>
+                <div style="display:none" class="amshopby-overlay"></div>
+            </div>
+        </div>
+        <div class="col-main">
+            <div id="amfpc-global_messages"></div>
+            <div style="display:none" class="amshopby-filters-top">
+                <div style="display:none" class="amshopby-overlay"></div>
+            </div>
+            <div class="amshopby-wrapper amshopby-filters-wrapper">
+            </div>
+            <div class="box-mobile titlemobile">
+                <a routerLink="/" class="a-back" id="backLink" title="Back">Back</a>
+                <h1>Blog</h1>
+            </div>
+            <div id="amfpc-messages"></div>
+            <div class="amshopby-page-container" id="amshopby-page-container">
+                <div class="category-products">
+                    <ul class="products-grid products-grid--max-2-col first last odd">
+                       <li *ngFor="let store of stores  |
+                        paginate: { itemsPerPage: 24, currentPage: page, totalItems: totalItems}; let index= index;"
+                            class="item">
+                            <!-- <div class="productlabel-wrap product-image" (click)="blog=store; storeDiv=false; blogSelect();"> -->
+                                <a routerLink="{{ store.uuid }}">
+                                <div class="productlabel-wrap product-image">
+                               
+                                            <img style="width: 100%;" src="{{ baseUrl }}{{ store.image }}" alt="{{store.title}}"
+                                            >
+                                   
+                              <!--   <div class="product-image-content">
+                                        <a 
+                                        title="BRAND NO.50: I WANT TO SET UP A STUDIO">
+                                       <img src="{{ baseUrl }}{{ store.image }}" alt="{{store.title}}"
+                                            >
+                                    </a> 
+                                </div> -->
+                                <div class="product-info">
+                                    <h2 class="product-name">
+                                        <a
+                                            title="store name">
+                                            {{store.title}} </a>
+                                    </h2>
+                                    <div [innerHTML]="store.description | slice: 0:200"></div>
+                                    <a style="color: rgb(4, 16, 49);">see more...</a>
+                                    <!-- <div [innerHTML]=""></div> -->
+                                    <!-- <div [innerHTML]="store.description | sanitizeHtml"></div> -->
+                                    <!-- <div class="product-author">{{book.author_books[0].name}}</div> -->
+                                    
+                                   <!--  <div class="actions">
+                                        <button (click)='addProductToCart(book); modalBook=book' type="button"
+                                            title="Buy now" class="button btn-cart"><span><span>Buy
+                                                    now</span></span></button>
+                                    </div> -->
+                                </div>
+                            
+                            
+                            
+                            </div>
+                        </a>
+                        </li> 
+                    </ul>    
+                        <div  class="toolbar-bottom">
+                                <div class="toolbar">
+                                    <div class="count-container">
+                                        <p class="amount">
+                                            Items {{paginateFrom}} to {{paginateTo}} of {{totalItems}}
+                                        <p class="amount amount--has-pages">
+        
+                                    </div>
+                                    <div class="paginage">
+                                        <div>
+                                            <pagination-controls directionLinks="true" responsive="true"
+                                                previousLabel="Previous" nextLabel="Next" directionLinks="true"
+                                                screenReaderPaginationLabel="Pagination" screenReaderPageLabel="page"
+                                                autoHide="true" screenReaderCurrentLabel="You're on page"
+                                                (pageChange)="getStores(page = $event)"></pagination-controls>
+                                        </div>
+                                    </div>
+                                </div>
+                         </div>
+                </div>
+                <div style="display:none" class="amshopby-overlay">
+                    <div></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-left sidebar"></div>
+    </div>
+</div>
+
+<!-- 
+<div class="conatainer" *ngIf="!storeDiv">
+    <div class="row">
+       
+        <div class="col-md-6 mx-auto mt-3">
+            <h2>{{ blog.title }}</h2>
+            <img style="width: 100%; height: 400px;" src="{{ baseUrl }}{{ blog.image }}" alt="{{blog.title}}">
+            <div class="mt-5" [innerHTML]="blog.description"></div>
+        </div>
+    </div>
+</div>  -->
+
+
+

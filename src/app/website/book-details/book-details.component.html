@@ -1,0 +1,762 @@
+<div class="main-container col1-layout" id="bookTop">
+   <div class="main">
+      <div class="breadcrumbs">
+         <ul>
+            <li class="home">
+               <a routerLink="/" title="Go to Home Page">Home</a>
+               <span>/ </span>
+            </li>
+            <li class="category1751" *ngIf="book.language!='Bangla'">
+               <a routerLink="/" title="">English Books</a>
+               <span>/ </span>
+            </li>
+            <li class="category1751" *ngIf="book.language=='Bangla'">
+               <a routerLink="/" title="">Bangla Books</a>
+               <span>/ </span>
+            </li>
+            <!-- <li class="category1756">
+           <a href="#" title="">Business &amp; Management</a>
+           <span>/ </span>
+        </li>
+        <li class="category1795">
+           <a href="#" title="">Management</a>
+           <span>/ </span>
+        </li>
+        <li class="category2460">
+           <a href="#" title="">Management  Skill</a>
+           <span>/ </span>
+        </li> -->
+            <li class="product">
+               <strong>{{book.name}}</strong>
+            </li>
+         </ul>
+      </div>
+      <div class="col-main">
+
+         <div id="messages_product_view"></div>
+         <div class="product-view">
+            <div class="product-essential">
+               <form action="">
+
+                  <div class="product-img-box">
+                     <div [ngClass]="{'amlabel-txt2': true, 
+                     'top-right': true, 
+                     'text-off-book-details': true,
+                     'changedim': largepercent}"
+                        *ngIf="book.discount!=null&& book.discount_type!=null">
+                        <div class="amlabel-txt" style="position: initial;">
+                           {{book.discount|number}}{{book.discount_type ==='flat'?'tk': '%'}}</div>
+                     </div>
+                     <div class="amlabel-div">
+                        <div class="amlabel-1 amlabel-table2 top-left">
+                           <div [ngClass]="{'amlabel-txt2': true, 
+                           'top-right': true, 
+                           'text-off-book-details': true,
+                           'percentfalse': smallpercent}"
+                              *ngIf="book.discount!=null&& book.discount_type!=null">
+                              <div class="amlabel-txt" style="position: initial;">
+                                 {{book.discount|number}}{{book.discount_type ==='flat'?'tk': '%'}}</div>
+                           </div>
+                        </div>
+                        <div>
+                           <img class="v-mobile-bookImage" [src]="book.image_path" alt=""
+                              style="width: 50%; margin: 5px auto;">
+                        </div>
+
+                        <div class="box-desktop">
+                           <div class="product-image">
+                              <div class="content-image" (mouseover)="smallpercent=true;largepercent=false" (mouseout)="largepercent=true;smallpercent=false" >
+                                 <img id="" width="383" [src]="book.image_path" alt="{{book.name}}"
+                                    title="{{book.name}}">
+                              </div>
+                              <!-- <label class="text-zoom"><span>Mouse over to zoom in</span></label> -->
+                           </div>
+                        </div>
+                        <div class="box-mobile">
+                           <div class="product-image">
+                              <div class="content-image">
+                                 <div class="bx-wrapper" style="max-width: 100%;">
+                                    <div class="bx-viewport"
+                                       style="width: 100%; overflow: hidden; position: relative; height: 0px;">
+                                       <ul id="image-slider-mobile"
+                                          style="width: 215%; position: relative; transition-duration: 0s; transform: translate3d(0px, 0px, 0px);">
+                                          <li id="image-main" class="gallery-image visible bx-clone"
+                                             style="float: left; list-style: none; position: relative; width: 100px;">
+                                             <img [src]="book.image_path" alt="{{book.name}}" title="{{book.name}}">
+                                          </li>
+                                          <li id="image-main" class="gallery-image visible"
+                                             style="float: left; list-style: none; position: relative; width: 100px;">
+                                             <img [src]="book.image_path" alt="{{book.name}}" title="{{book.name}}">
+                                          </li>
+                                          <li id="image-main" class="gallery-image visible bx-clone"
+                                             style="float: left; list-style: none; position: relative; width: 100px;">
+                                             <img [src]="book.image_path" alt="{{book.name}}" title="{{book.name}}">
+                                          </li>
+                                       </ul>
+                                    </div>
+                                    <div class="bx-controls bx-has-pager bx-has-controls-direction">
+                                       <div class="bx-pager bx-default-pager">
+                                          <div class="bx-pager-item"><a href="" data-slide-index="0"
+                                                class="bx-pager-link active">1</a></div>
+                                       </div>
+                                       <div class="bx-controls-direction"><a class="bx-prev disabled" href="">Prev</a><a
+                                             class="bx-next disabled" href="">Next</a></div>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                     <!-- <div class="more-views">
+                        <div style="position: relative;">
+                           <div id="amasty_gallery" class="amasty_gallery owl-loaded owl-drag">
+                              <div class="owl-stage-outer">
+                                 <div class="owl-stage"
+                                    style="transform: translate3d(0px, 0px, 0px); transition: all 0s ease 0s; width: 47px;">
+                                    <div class="owl-item active" style="width: 41.333px; margin-right: 5px;"><a
+                                          class="active first" rel="group" title="{{book.name}} ">
+                                          <img src="{{book.image_path}}" alt="{{book.name}} " title="{{book.name}}">
+                                       </a>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div> -->
+                  </div>
+                  <div class="product-shop" data-gtm-vis-recent-on-screen-12774385_7="400"
+                     data-gtm-vis-first-on-screen-12774385_7="400" data-gtm-vis-total-visible-time-12774385_7="100"
+                     data-gtm-vis-has-fired-12774385_7="1">
+                     <div class="product-name">
+                        <span class="h1">{{book.name}}</span>
+                     </div>
+                     <div class="extra-info" >
+                        <div class="product-brand" *ngIf="book.brand == null"><label>By</label><span>
+                              <span *ngFor="let author of book.author_books;let i=index">
+                                 {{author.name | titlecase}}
+                                 <span *ngIf="book.author_books.length>1 && i<book.author_books.length-1">
+                                    ,
+                                 </span>
+                              </span>(Author)
+                           </span>
+                        </div>
+                        <div class="product-review">
+                           <p class="no-rating"><a href="#">Write a review</a></p>
+                        </div>
+                     </div>
+                     <div class="short-description box-mobile">
+                        <div class="title-style5">Synopsis</div>
+                        <div class="std hide">
+                           <p [ngClass]="{'limitTextHeight': isReadMore}" [innerHTML]="book.book_synopsis"></p>
+                        </div>
+                        <a id="showMore" class="readmore" title="View more" type="button" (click)="showText()"
+                           style="display: block;">{{ isReadMore ? 'View More': 'View Less' }}</a>
+                     </div>
+                     <div class="box-left">
+                        <div class="box-content-price">
+                           <div class="product-subtype">{{book.page_type|titlecase}}</div>
+                           <div class="price-info">
+                              <label>Price </label>
+                              <div class="price-box">
+                                 <p class="special-price">
+                                    <span class="price-label">Special Price</span>
+                                    <span class="price" id="product-price-222926">
+                                       <span *ngIf="book.discount==null">
+                                          {{book.sell_price}}
+                                       </span>
+                                       <span *ngIf="book.discount!=null">
+                                          {{
+                                          (book.discount_type==='flat'?
+                                          (book.sell_price-book.discount):
+                                          (book.sell_price-(book.sell_price*(book.discount/100)))).toFixed([2])
+                                          }} TK
+                                       </span>
+                                    </span>
+                                 </p>
+                                 <p class="old-price" *ngIf="book.discount!=null">
+                                    <span class="price-label">Normal Price</span>
+                                    <span class="price" id="old-price-222926">
+                                       {{book.sell_price}}
+                                    </span>
+                                 </p>
+                              </div>
+                              <span class="product-book-save" *ngIf="book.discount!=null">
+                                 (Save<span class="price"><span class="price">
+                                       {{
+                                       (book.discount_type==='flat'?
+                                       book.discount :
+                                       (book.sell_price*(book.discount/100)).toFixed(2))
+                                       }} TK
+                                    </span></span>
+                                 )</span>
+                           </div>
+                           <div class="qty-custom qty-wrapper">
+                              <input type="button" (click)="IncDecQty('dec')" value="-" class="update_qty btn_minus"
+                                 id="productview_dec_qty_222926">
+                              <input type="number" name="qty" id="qty" (change)="onChangeEvent($event)" maxlength="4"
+                                 [value]="quantity" title="Qty" class="input-text qty">
+                              <input type="button" (click)="IncDecQty('inc')" value="+" class="update_qty btn_plus"
+                                 id="productview_inc_qty_222926">
+
+                           </div>
+                        </div>
+                        <div class="add-to-cart-wrapper">
+                           <div class="add-to-box">
+
+                              <div class="add-to-cart">
+                                 <div class="add-to-cart-buttons">
+                                    <button type="button" title="Add to Bag" class="button btn-cart"
+                                       (click)='addProductToCart(book);modalBook=book'><span><span>Add to
+                                             Bag</span></span></button>
+                                 </div>
+                              </div>
+                              <ul class="add-to-links">
+                                 <li *ngIf="wish_list == null"><a style="cursor: pointer;"
+                                       (click)="addWishList(book.uuid)" class="link-wishlist">Save to Wishlist</a></li>
+                                 <li *ngIf="wish_list != null "><span class="link-wishlist active">Already in
+                                       Wishlist</span></li>
+                              </ul>
+                           </div>
+                        </div>
+                        <div class="clearer"></div>
+                        <div class="short-description box-desktop">
+                           <div class="title-style5">Synopsis</div>
+                           <div class="std hide">
+                              <p [ngClass]="{'limitTextHeight': isReadMore}" [innerHTML]="book.book_synopsis"></p>
+                           </div>
+                           <a id="showMore" class="readmore" title="View more" type="button" (click)="showText()"
+                              style="display: block;">{{ isReadMore ? 'View More': 'View Less' }}</a>
+                        </div>
+                        <!-- <div class="pull-right share">
+                           <label>Share</label>
+                           <ul class="">
+
+
+                              <li class="pr-3" style="display: inline !important; font-size: 22px; "><a title="facebook"
+                                    href="https://www.facebook.com/Bookandreadcom-269189474928802/" target="_blank"><i
+                                       class="fa fa-facebook"></i></a></li>
+                              <li class="pr-3" style="display: inline !important; font-size: 25px; "><a
+                                    title="whats app" href="#" target="_blank"> <i class="fa fa-whatsapp"></i></a></li>
+                              <li class="pr-3" style="display: inline !important; font-size: 25px; "><a
+                                    title="instagram" class="link-youtube"
+                                    href="https://www.instagram.com/bookandreadbd/" target="_blank"> <i
+                                       class="fa fa-instagram"></i></a> </li>
+
+                           </ul>
+                        </div> -->
+                        <div class="sharing-links">
+                           <label>Share</label>
+                           <ul>
+                           <li>
+                           <a href="https://www.facebook.com/sharer/sharer.php?u=https://www.bookandread.com/{{book.slug}}/{{book.isbn_number}}/details"  target="_blank" title="Share on Facebook" class="link-facebook">
+                           Share Facebook </a>
+                           </li>
+                           <!-- <li>
+                           <a href="#" target="_blank" class="link-line">Share on Line</a>
+                           </li>
+                           <li><a href="https://www.instagram.com/bookandreadbd/" class="link-email-friend" title="Email to a Friend">Email to a Friend</a></li> -->
+                           </ul>
+                           </div>
+                     </div>
+                     <div *ngIf="book.book_features != 'coming soon'" class="box-right">
+                        <div class="box-item">
+                           <div class="stock-item">
+                              <p class="availability in-stock">
+                                 <span class="label">Availability:</span>
+                                 <span class="value">stocks</span>
+                              </p>
+
+                           </div>
+                           <div class="stocklevel">
+                              Delivery time: Within 72 hours
+                           </div>
+                        </div>
+                        <div class="reward-points box-item">
+                           If any book is not available in our stocks, it will take 45 working days for delivery.
+                        </div>
+                     </div>
+
+                     <!-- --------------- for coming soon books starts-------------------- -->
+                     <div *ngIf="book.book_features == 'coming soon'" class="box-right">
+                        <div class="box-item">
+                           <div class="stock-item">
+                              <p class="availability in-stock">
+                                 <span class="label">Availability:</span>
+                                 <span class="value">Coming Soon</span>
+                              </p>
+                              <!-- <a title="Check Store" class="check-store box-desktop" href="javascript:void(0)"
+                                 onclick="checkStore('216829')">
+                                 <span class="value">Check Store</span>
+                              </a> -->
+                           </div>
+                           <div class="stocklevel">
+                              On order with publisher and will dispatch in 25-30 Business days </div>
+                        </div>
+                        <!-- <div class="box-item">
+                           <label class="free-ships">Ship Free!</label>
+                           <span>Free shipping for members</span>
+                        </div> -->
+                        <!-- <div class="reward-points box-item">
+                           Buy this product for member <p class="j2t-loyalty-points inline-points"><span
+                                 class="points">41</span></p> point(s)                        
+                        </div> -->
+                     </div>
+                     <!-- --------------- for coming soon books ends-------------------- -->
+                  </div>
+               </form>
+            </div>
+            <div class="product-collateral">
+               <div class="collateral-item">
+                  <div class="box-right">
+                     <!-- <div class="product-description" id="description-full">
+                        <div class="title-style5 toggle-mobile">Highlight</div>
+                        <div class="std-list attribute-content ">
+                           <p [innerHtml]='book.book_highlight'></p>
+                        </div>
+                     </div> -->
+                  </div>
+                  <div class="box-left">
+                     <div class="additional">
+                        <div class="title-style5 toggle-mobile">Product Details</div>
+                        <div>
+                           <table class="data-table" id="product-attribute-specs-table">
+                              <colgroup>
+                                 <col width="25%">
+                                 <col>
+                              </colgroup>
+                              <tbody>
+                                 <tr class="first odd">
+                                    <th class="label">ISBN</th>
+                                    <td class="data last">
+                                       {{book.isbn_number}}
+                                    </td>
+                                 </tr>
+                                 <tr class="even" *ngIf="book.brand == null">
+                                    <th class="label">Author</th>
+                                    <td class="data last">
+                                       <span>
+                                          <span *ngFor="let author of book.author_books;let i=index">
+                                             {{author.name | titlecase}}
+                                             <span *ngIf="book.author_books.length>1 && i<book.author_books.length-1">
+                                                ,
+                                             </span>
+                                          </span>
+                                       </span>
+                                    </td>
+                                 </tr>
+                                 <tr class="even" *ngIf="book.publication!=null">
+                                    <th class="label">Publisher</th>
+                                    <td class="data last">
+                                       {{book.publication.name}}
+                                    </td>
+                                 </tr>
+                                 <tr class="odd" *ngIf="book.publish_date!=null">
+                                    <th class="label">Publication Date</th>
+                                    <td class="data last">
+                                       {{book.publish_date}}
+                                    </td>
+                                 </tr>
+                                 <tr class="even" *ngIf="book.brand == null">
+                                    <th class="label">Book Size (cm.)</th>
+                                    <td class="data last">
+                                       {{book.dimensions}}
+
+                                    </td>
+                                 </tr>
+
+
+                                 <tr class="even" *ngIf="book.language !=null">
+                                    <th class="label">Language</th>
+                                    <td class="data last">
+                                       {{book.language}}
+                                    </td>
+                                 </tr>
+                                 <tr class="last odd" *ngIf="book.total_page != null">
+                                    <th class="label">Number of Pages</th>
+                                    <td class="data last">
+                                       {{book.total_page}}
+                                    </td>
+                                 </tr>
+                                  <tr class="last odd" *ngIf="book.brand != null">
+                                    <th class="label">Brand</th>
+                                    <td class="data last">
+                                       {{book.brand.name}}
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="collateral-item about-author hide" *ngIf="book.brand == null">
+                  <div class="author-month-content">
+                      <div class="title-style5 toggle-mobile">about author</div>
+                      <div>
+                          <div class="image-author">
+                              <div class="image-author-box">
+                                  <img src="" />
+                              </div>
+                          </div>
+                          <div class="author-detail">
+                              <div class="name-author">
+                                 <!-- author name -->
+                              </div>
+                              <div class="story-author">
+                                  <!-- about author -->
+                              </div>
+                              <!-- <a class="readmore style1" href="https://www.asiabooks.com/ang,_tom.html" title="read more">read more</a> -->
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              
+
+            </div>
+            <div class="product-highlight" *ngIf="books.length>5">
+               <div class="title-style1 color20">
+                  <div class="title">You May Also Like</div>
+               </div>
+               <div class="block-highlight recommended-slider myCarouselSlider">
+                  <ul class="products-grid">
+                     <owl-carousel-o [options]="customOptions" #owlCar>
+                        <ng-template carouselSlide *ngFor="let recomendBook of books | slice: 0:9; let i = index">
+                           <li class="item">
+                              <div class="productlabel-wrap product-image">
+                                 <div class="product-image-content">
+                                    <a (click)="_commonService.scrollTop('bookTop')" [routerLink]="['/'+recomendBook.slug+'/'+recomendBook.isbn_number+'/details']" 
+                                       title="{{recomendBook.name}}">
+                                       <div class="amlabel-1 amlabel-table2 top-left">
+                                          <div class="amlabel-txt2 top-right text-off-book-details">
+                                             <div class="amlabel-txt" style="position: initial;">
+                                                {{recomendBook.discount|number}}{{recomendBook.discount_type
+                                                ==='flat'?'tk': '%'}}</div>
+                                          </div>
+                                       </div>
+                                       <img [src]="recomendBook.image_path" (click)='book=recomendBook;'
+                                          alt="{{recomendBook.name}}">
+                                    </a>
+                                 </div>
+                              </div>
+                              <div class="product-info">
+                                 <h2 class="product-name">
+                                    <a (click)="_commonService.scrollTop('bookTop')" [routerLink]="['/'+recomendBook.slug+'/'+recomendBook.isbn_number+'/details']" title="{{recomendBook.name}}"
+                                       (click)='book=recomendBook;'>
+                                       {{recomendBook.name}} </a>
+                                 </h2>
+                                 <div class="product-author" *ngIf="book.brand == null">
+                                    By <span *ngFor="let author of recomendBook.author_books;let i=index">
+                                       {{author.name | titlecase}}
+                                       <span
+                                          *ngIf="recomendBook.author_books.length>1 && i<recomendBook.author_books.length-1">
+                                          ,
+                                       </span>
+                                    </span>
+
+                                 </div>
+                                 <div class="price-box">
+                                    <p class="special-price">
+                                       <span class="price-label">Special Price</span>
+                                       <span class="price" id="">
+                                          <span *ngIf="book.discount==null">
+                                             {{recomendBook.sell_price}}
+                                          </span>
+                                          <span *ngIf="book.discount!=null">
+                                             {{
+                                             (recomendBook.discount_type==='flat'?
+                                             recomendBook.sell_price-recomendBook.discount :
+                                             recomendBook.sell_price-(recomendBook.sell_price*(recomendBook.discount/100))).toFixed([2])
+                                             }} TK
+                                          </span>
+                                       </span>
+                                    </p>
+                                    <p class="old-price" *ngIf="book.discount!=null">
+                                       <span class="price-label">Normal Price</span>
+                                       <span class="price" id="old-price-207412-list">
+                                          {{recomendBook.sell_price}}
+                                       </span>
+                                    </p>
+                                 </div>
+                                 <div class="actions">
+                                    <button type="button" title="Buy now" class="button btn-cart"
+                                       (click)='addProductToCart(recomendBook);modalBook=recomendBook'><span><span>Buy
+                                             now</span></span></button>
+                                 </div>
+                              </div>
+                           </li>
+                        </ng-template>
+                     </owl-carousel-o>
+                     <div class="owl-nav">
+                        <a class="sliderPreviousButton" (click)="owlCar.prev()"><img src="../../../assets/images/Arrow-L.png"
+                            alt=""></a>
+                        <a class="sliderNextButton" (click)="owlCar.next()"><img src="../../../assets/images/Arrow-R.png"
+                            alt=""></a>
+        
+                        <div class="owl-next sliderNextButton"></div>
+                      </div>
+                  </ul>
+               </div>
+            </div>
+            <div class="product-highlight" *ngIf="books.length>15">
+               <div class="title-style1 color20">
+                  <div class="title">Recommended For You</div>
+               </div>
+               <div class="block-highlight recommended-slider myCarouselSlider">
+                  <ul class="products-grid">
+                     <owl-carousel-o [options]="customOptions" #owlCar2>
+                        <ng-template carouselSlide *ngFor="let recomendBook of books | slice: 10:20">
+                           <li class="item">
+                              <div class="productlabel-wrap product-image">
+                                 <div class="product-image-content">
+                                    <a title="{{recomendBook.name}}">
+                                       <div class="amlabel-1 amlabel-table2 top-left">
+                                          <div class="amlabel-txt2 top-right text-off-book-details">
+                                             <div class="amlabel-txt" style="position: initial;">
+                                                {{recomendBook.discount|number}}{{recomendBook.discount_type
+                                                ==='flat'?'tk': '%'}}</div>
+                                          </div>
+                                       </div>
+                                       <img [src]="recomendBook.image_path"
+                                       (click)="_commonService.scrollTop('bookTop')" [routerLink]="['/'+recomendBook.slug+'/'+recomendBook.isbn_number+'/details']" alt="{{recomendBook.name}}"
+                                          (click)='book=recomendBook;'>
+                                    </a>
+                                 </div>
+                              </div>
+                              <div class="product-info">
+                                 <h2 class="product-name">
+                                    <a title="{{recomendBook.name}}" (click)="_commonService.scrollTop('bookTop')" [routerLink]="['/'+recomendBook.slug+'/'+recomendBook.isbn_number+'/details']"
+                                       (click)='book=recomendBook;'>
+                                       {{recomendBook.name}}</a>
+                                 </h2>
+                                 <div class="product-author" *ngIf="book.brand == null">
+                                    By <span *ngFor="let author of recomendBook.author_books;let i=index">
+                                       {{author.name | titlecase}}
+                                       <span
+                                          *ngIf="recomendBook.author_books.length>1 && i<recomendBook.author_books.length-1">
+                                          ,
+                                       </span>
+                                    </span>
+
+                                 </div>
+                                 <div class="price-box">
+                                    <p class="special-price">
+                                       <span class="price-label">Special Price</span>
+                                       <span class="price" id="">
+                                          <span *ngIf="book.discount==null">
+                                             {{recomendBook.sell_price}}
+                                          </span>
+                                          <span *ngIf="book.discount!=null">
+                                             {{
+                                             (recomendBook.discount_type==='flat'?
+                                             recomendBook.sell_price-recomendBook.discount :
+                                             recomendBook.sell_price-(recomendBook.sell_price*(recomendBook.discount/100))).toFixed([2])
+                                             }} TK
+                                          </span>
+                                       </span>
+                                    </p>
+                                    <p class="old-price" *ngIf="book.discount!=null">
+                                       <span class="price-label">Normal Price</span>
+                                       <span class="price" id="old-price-207412-list">
+                                          {{recomendBook.sell_price}}
+                                       </span>
+                                    </p>
+                                 </div>
+                                 <div class="actions">
+                                    <button type="button" title="Buy now" class="button btn-cart"
+                                       (click)='addProductToCart(recomendBook);modalBook=recomendBook'><span><span>Buy
+                                             now</span></span></button>
+                                 </div>
+                              </div>
+                           </li>
+                        </ng-template>
+                     </owl-carousel-o>
+                     <div class="owl-nav">
+                        <a class="sliderPreviousButton" (click)="owlCar2.prev()"><img src="../../../assets/images/Arrow-L.png"
+                            alt=""></a>
+                        <a class="sliderNextButton" (click)="owlCar2.next()"><img src="../../../assets/images/Arrow-R.png"
+                            alt=""></a>
+        
+                        <div class="owl-next sliderNextButton"></div>
+                      </div>
+                  </ul>
+               </div>
+
+            </div>
+            <div class="collateral-item">
+               <div class="title-style5">Comments &amp; Ratings</div>
+               <div class="box-collateral box-reviews" id="customer-reviews">
+                  <div class="form-add active">
+                     <h2 class="active"><span>Write a review</span></h2>
+                     <form [formGroup]="reviewForm" (ngSubmit)='onSubmit()'>
+                        <input name="form_key" type="hidden" value="Qy7DaJjZ8jKN2VZY">
+                        <div class="fieldset">
+                           <h4>Rate this product <em class="required">*</em></h4>
+                           <span id="input-message-box"></span>
+                           <ul id="product-review-table" class="box-stars">
+                              <li>
+                                 <label>Rating</label>
+                                 <div class="rating">
+                                    <div class="rating_wrap_start" (click)="rating=1;">
+                                       <input type="radio" name="ratings[2]" id="Rating_1" value="6" class="radio">
+                                       <span id="Span_Rating_1" [ngClass]="{'ratingColor' : rating>=1}"><i
+                                             class="fa fa-star"></i><small>1&nbsp;star</small></span>
+                                    </div>
+                                    <div class="rating_wrap_start" (click)="rating=2;">
+                                       <input type="radio" name="ratings[2]" id="Rating_2" value="7" class="radio">
+                                       <span id="Span_Rating_2" [ngClass]="{'ratingColor' : rating>=2}"><i
+                                             class="fa fa-star"></i><small>2&nbsp;star</small></span>
+                                    </div>
+                                    <div class="rating_wrap_start" (click)="rating=3;">
+                                       <input type="radio" name="ratings[2]" id="Rating_3" value="8" class="radio">
+                                       <span id="Span_Rating_3" [ngClass]="{'ratingColor' : rating>=3}"><i
+                                             class="fa fa-star"></i><small>3&nbsp;star</small></span>
+                                    </div>
+                                    <div class="rating_wrap_start" (click)="rating=4;">
+                                       <input type="radio" name="ratings[2]" id="Rating_4" value="9" class="radio">
+                                       <span id="Span_Rating_4" [ngClass]="{'ratingColor' : rating>=4}"><i
+                                             class="fa fa-star"></i><small>4&nbsp;star</small></span>
+                                    </div>
+                                    <div class="rating_wrap_start" (click)="rating=5;">
+                                       <input type="radio" name="ratings[2]" id="Rating_5" value="10" class="radio">
+                                       <span id="Span_Rating_5" [ngClass]="{'ratingColor' : rating>=5}"><i
+                                             class="fa fa-star"></i><small>5&nbsp;star</small></span>
+                                    </div>
+                                 </div>
+                              </li>
+                           </ul>
+                           <ul class="form-list mt-3">
+                              <li class="inline-label">
+                                 <label for="summary_field" class="required"><em>*</em>Review Title</label>
+                                 <div class="input-box">
+                                    <input type="text" name="title" id="summary_field" class="input-text required-entry"
+                                       formControlName="title">
+                                 </div>
+                              </li>
+                              <li>
+                                 <label for="review_field" class="required"><em>*</em>Review Description</label>
+                                 <div class="input-box">
+                                    <textarea name="detail" id="review_field" cols="5" rows="6" class="required-entry"
+                                       formControlName="description"></textarea>
+                                 </div>
+                              </li>
+                           </ul>
+                        </div>
+                        <div class="buttons-set">
+                           <button type="submit" title="Submit" class="button"><span><span>Submit</span></span></button>
+                        </div>
+                     </form>
+                  </div>
+                  <!-- review list -->
+                  <div class="list-review" *ngIf="bookRatings.length>0">
+                     <h4>Customer Review</h4>
+                     <!--  <div class="review-heading">
+                     <div class="rating-sammary">
+                        <div class="rating_wrap_start" (click)="rating=1;">
+                           <input type="radio" name="ratings[2]" id="Rating_1" value="6" class="radio">
+                           <span id="Span_Rating_1" [ngClass]="{'ratingColor' : avgRating>=1}"><i
+                                 class="fa fa-star"></i></span>
+                        </div>
+                        <div class="rating_wrap_start" (click)="rating=2;">
+                           <input type="radio" name="ratings[2]" id="Rating_2" value="7" class="radio">
+                           <span id="Span_Rating_2" [ngClass]="{'ratingColor' : avgRating>=2}"><i
+                                 class="fa fa-star"></i></span>
+                        </div>
+                        <div class="rating_wrap_start" (click)="rating=3;">
+                           <input type="radio" name="ratings[2]" id="Rating_3" value="8" class="radio">
+                           <span id="Span_Rating_3" [ngClass]="{'ratingColor' : avgRating>=3}"><i
+                                 class="fa fa-star"></i></span>
+                        </div>
+                        <div class="rating_wrap_start" (click)="rating=4;">
+                           <input type="radio" name="ratings[2]" id="Rating_4" value="9" class="radio">
+                           <span id="Span_Rating_4" [ngClass]="{'ratingColor' : avgRating>=4}"><i
+                                 class="fa fa-star"></i></span>
+                        </div>
+                        <div class="rating_wrap_start" (click)="rating=5;">
+                           <input type="radio" name="ratings[2]" id="Rating_5" value="10" class="radio">
+                           <span id="Span_Rating_5" [ngClass]="{'ratingColor' : avgRating>=5}"><i
+                                 class="fa fa-star"></i></span>
+                        </div>
+                        <strong>{{ avgRating }}</strong>
+                        out of 5
+                     </div>
+                     <div class="total-review">Based on 2 Ratings &amp; Reviews</div>
+
+                  </div> -->
+                     <ul>
+                        <li *ngFor="let rate of bookRatings">
+                           <div class="box-left">
+                              <div class="username">{{ rate.customer.name }} <span><i class="fa fa-star"></i>
+                                    <p class="d-inline">{{ rate.rating_no }}</p>
+                                 </span></div>
+                              <div class="date">
+                                 {{ rate.created_at | date}} </div>
+                           </div>
+                           <div class="box-right">
+                              <div class="title">{{ rate.title }}</div>
+                              <div class="detail">{{ rate.description }}</div>
+                           </div>
+                        </li>
+                     </ul>
+
+                     <div class="pager pager-no-toolbar">
+
+                        <div class="count-container">
+                           <p class="amount amount--no-pages">
+                              <strong>2 Item(s)</strong>
+                           </p>
+
+                           <div class="limiter">
+                              <label>Show</label>
+                              <select onchange="setLocation(this.value)" title="Results per page">
+                                 <option
+                                    value="/brain-quest-workbooks-kindergarten-8101.html?limit=5"
+                                    selected="selected">
+                                    5 </option>
+                                 <option
+                                    value="/brain-quest-workbooks-kindergarten-8101.html?limit=10">
+                                    10 </option>
+                                 <option
+                                    value="/brain-quest-workbooks-kindergarten-8101.html?limit=20">
+                                    20 </option>
+                                 <option
+                                    value="/brain-quest-workbooks-kindergarten-8101.html?limit=all">
+                                    all </option>
+                              </select>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <ngx-loading-x [show]="load"></ngx-loading-x>
+
+   <button id="modalButton" class="hide" (click)="setmodalData(content)"></button>
+   <ng-template #content let-modal>
+      <div class="modal-header">
+         <div class="box-messages modal-title">
+            <span>
+               You've added this item into your shopping bag </span>
+         </div>
+      </div>
+      <div class="modal-body">
+         <h2 class="product-name">{{modalBook.name}}</h2>
+         <img class="product-image" src="{{modalBook.image_path}}">
+
+      </div>
+      <div class="modals-footer">
+         <div class="buttons">
+            <button type="button" routerLink="/cart/checkout/" (click)="modal.close('Close click')" id="checkout"
+               class="focus button" title="View Cart &amp; Checkout">
+               <span>View Cart &amp; Checkout</span>
+            </button>
+            <button type="button" id="continue_shopping" (click)="modal.close('Close click')" class="button"
+               title="Continue Shopping">
+               <span>Continue Shopping</span>
+            </button>
+         </div>
+      </div>
+   </ng-template>

@@ -1,0 +1,145 @@
+<div class="box-banners">
+   <div class="banner-slider">
+     <div class="wrap-bannerads">
+       <!-- Display type Show all -->
+       <!-- Display type random -->
+       <!-- Display type Slider -->
+       <div class="banner">
+         <div class="bx-wrapper" style="max-width: 100%;">
+           <div class="bx-viewport banner-image-viewport">
+             <ngb-carousel *ngIf="images">
+               <ng-template ngbSlide *ngFor="let banner of banners">
+                 <div class="picsum-img-wrapper">
+                      <a [routerLink]="['banner/banner-book/'+banner.slug]">
+                        <img  [src]="banner.image" alt="slider image">
+                      </a>
+                   
+                 </div>
+                 <!-- <div class="carousel-caption">
+                            <h3>First slide label</h3>
+                            <p>Nulla vitae elit libero, a pharetra augue mollis interdum.</p>
+                            </div> -->
+               </ng-template>
+             </ngb-carousel>
+           </div>
+         </div>
+       </div>
+     </div>
+   </div>
+   <div class="banner-static">
+     <div class="wrap-bannerads">
+       <!-- Display type Show all -->
+       <div class="div-banner">
+         <ul class="banner-carousel">
+           <li>
+             <a [routerLink]="['/small-banner/banner-book/'+small_banner_1]">
+               <img *ngIf="small_banner_1 !=null"   title="" src="{{small_banner_1.image}}"
+                 alt="{{small_banner_1.slug}}">
+             </a>
+           </li>
+           <li>
+             <a [routerLink]="['/small-banner/banner-book/'+small_banner_2]">
+               <img *ngIf="small_banner_2 !=null" title="" src="{{small_banner_2.image}}"
+                 alt="{{small_banner_2.slug}}">
+             </a>
+           </li>
+         </ul>
+       </div>
+       <!-- Display type random -->
+       <!-- Display type Slider -->
+       <div style="clear: both;"></div>
+     </div>
+   </div>
+ </div>
+ <div class="top-chart v-desktop-top-chart">
+   <div class="title-style1 color1">
+     <div class="title"><a title="top chart" routerLink="top-chart">top chart</a></div>
+   </div>
+   <div class="block-highlight top-chart-products" *ngFor="let book of topCharts;let i=index">
+     <div class="content-block">
+       <ul class="products-list">
+         <li class="item show-count-item">
+           <div class="count-item"><span>{{i+1}}</span></div>
+           <div class="productlabel-wrap product-image">
+             <div class="product-image-content">
+               <a [routerLink]="['/'+book.slug+'/'+book.isbn_number+'/details']" title="{{book.name}}">
+                 <div class="amlabel-1 amlabel-table2 top-left">
+                   <div class="amlabel-txt2 top-right  off-text" *ngIf="book.discount!=null&& book.discount_type!=null">
+                     <div class="amlabel-txt" style="position: initial;">
+                       {{book.discount|number}}{{book.discount_type ==='flat'?'tk': '%'}}</div>
+                   </div>
+                 </div>
+                 <img [src]="book.image_path">
+               </a>
+             </div>
+           </div>
+           <div class="product-info">
+             <h2 class="product-name">
+               <a [routerLink]="['/'+book.slug+'/'+book.isbn_number+'/details']" title="{{book.name}}">
+                 {{book.name}} </a>
+             </h2>
+             <div class="product-author">
+               By <span *ngFor="let author of book.author_books;let i=index">
+                 {{author.name | titlecase}}
+                 <span *ngIf="book.author_books.length>1 && i<book.author_books.length-1">
+                   ,
+                 </span>
+               </span>
+             </div>
+           </div>
+         </li>
+       </ul>
+     </div>
+   </div>
+ </div>
+ <div class="top-chart v-mobile-top-chart">
+   <div class="title-style1 color1">
+     <div class="title"><a title="top chart" routerLink="top-chart">top chart</a></div>
+   </div>
+   <div class="block-highlight top-chart-products">
+     <div class="content-block">
+       <ul class="products-list">
+         <owl-carousel-o [options]="customOptionsTopChart">
+            <ng-container *ngFor="let book of topCharts;let i=index">
+           <ng-template carouselSlide >
+              <div class="owl-stage-outer">
+             <li class="item show-count-item display-inline-block">
+               <div class="count-item"><span>{{i+1}}</span></div>
+               <div class="productlabel-wrap product-image">
+                 <div class="product-image-content">
+                   <a [routerLink]="['/'+book.slug+'/'+book.isbn_number+'/details']" title="{{book.name}}">
+                     <div class="amlabel-1 amlabel-table2 top-left">
+                       <div class="amlabel-txt2 top-right  off-text"
+                         *ngIf="book.discount!=null&& book.discount_type!=null">
+                         <div class="amlabel-txt" style="position: initial;">
+                           {{book.discount|number}}{{book.discount_type ==='flat'?'tk': '%'}}</div>
+                       </div>
+                     </div>
+                     <img [src]="book.image_path">
+                   </a>
+                 </div>
+               </div>
+               <div class="product-info">
+                 <h2 class="product-name">
+                   <a [routerLink]="['/'+book.slug+'/'+book.isbn_number+'/details']" title="{{book.name}}">
+                     {{book.name}} </a>
+                 </h2>
+                 <div class="product-author">
+                   By <span *ngFor="let author of book.author_books;let i=index">
+                     {{author.name | titlecase}}
+                     <span *ngIf="book.author_books.length>1 && i<book.author_books.length-1">
+                       ,
+                     </span>
+                   </span>
+                 </div>
+               </div>
+             </li>
+          </div>
+           </ng-template>
+          </ng-container>
+         </owl-carousel-o>
+       </ul>
+     </div>
+   </div>
+ </div>
+ 

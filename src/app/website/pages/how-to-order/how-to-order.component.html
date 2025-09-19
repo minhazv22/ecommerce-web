@@ -1,0 +1,81 @@
+<div class="main-container col1-layout">
+    <div class="main">
+        <div class="breadcrumbs">
+            <ul>
+                <li class="home">
+                    <a routerLink="/" title="Go to Home Page">Home</a>
+                    <span>/ </span>
+                </li>
+                <li class="cms_page">
+                    <strong>DELIVERY - -----------------</strong>
+                </li>
+            </ul>
+        </div>
+        <div class="col-main">
+            <div id="amfpc-global_messages"></div>
+            <div class="std">
+                <div id="amfpc-messages"></div>
+                <div class="tab-cmspage tab-left">
+                    <ul class="tabsPage">
+                        <li  [ngClass]="{'active': slugName=='how-to-order'}" ><span style="font-size: medium;"> <a routerLink="/faq/how-to-order" >How to Order</a></span></li>
+                        <li [ngClass]="{'active': slugName=='payment-method'}" ><span style="font-size: medium;"><a routerLink="/faq/payment-method" >Payment Method</a></span></li>
+                        <li [ngClass]="{'active': slugName=='delivery-policy'}"><span style="font-size: medium;"><a routerLink="/faq/delivery-policy">Delivery Policy</a></span></li>
+                    </ul>
+                    <!-- how to order -->
+                    <div *ngIf="orderSection" class="tab_container">
+                        <div id="tab-cms01" class="tab_content first" style="padding-left: 30px; display: block;">
+                            <h1>How to order&nbsp;- Book&Read.com</h1>
+                            <span style="font-size: medium;">1. Searching for the items you want to order, click add to
+                                cart, select shipping type, payment method, and complete your order at checkout page. In
+                                case that you want to keep the books list, you can add them in “Wish List” menu, and can
+                                get back to your wish list and order later.  </span> <br> <br>
+                            <p><span style="font-size: medium;">2.<strong>&nbsp;</strong>Customers can edit the quantity
+                                    of the order, select more titles, then add into the shopping Cart, and continue to
+                                    process order. If customers have discount and promotional code, they can apply this
+                                    promotion by enter the code at promotional code box to get an extra discount at
+                                    order detail page, and then click “Confirm to order” to go to payment
+                                    page.<br></span></p>
+                            <p><span style="font-size: medium;">Customer can change the delivery address by editing your
+                                    details at the shipping address; </span><br><span style="font-size: medium;">2.1.
+                                    Receiver’s name</span><br><span style="font-size: medium;">2.2. Email
+                                    address</span><br><span style="font-size: medium;">2.3. Telephone
+                                    number</span><br><span style="font-size: medium;">2.4. Delivery address</span></p>
+                            <p><span style="font-size: medium;"><br></span></p>
+                        </div>
+                       
+                    </div>
+                    <!-- payment method -->
+                    <div *ngIf="paymentSection" class="tab_container">
+                        <div id="tab-cms02" class="tab_content first" style="padding-left: 30px; display: block;">
+                          <h1>Payment Method- BookandRead.com</h1>
+                          <p><span style="font-size: medium;">We have two types of payment methods. <br> <br>
+                              1) Cash On Delivery. <br>
+                              2) Bkash. <br> <br>
+                              We have our own delivery service system.We think books are very sensitive. So we carefully deliver our
+                              book to our customer.
+                            </span></p>
+                        </div>
+                      </div>
+                    <!-- delivery ploicy -->
+                    <div *ngIf="deliverySection"class="tab_container">
+                        <div id="tab-cms03" class="tab_content" style="display: block;">
+                          <h1>Delivery Policy&nbsp;- Book&Read.com</h1>
+                          <p style="padding-left: 30px;"><span style="font-size: medium;">1:If you order to buy any book, Book&Read
+                              will deliver your book within 72 hours in Dhaka city and outside of Dhaka city it will take 72 hours
+                              to 96 hours.</span></p>
+                          <p style="padding-left: 30px;"><span style="font-size: medium;">2:If any book is not available in our
+                              stock,It will take 45 working days for delivery. <br>
+            
+                              Book&Read offer the service of home delivery. The customers can buy books on Cash on Delivery (COD)
+                              and Bkash.Cash on Delivery service is only available in Dhaka City. The rest of areas of Bangladesh
+                              are in the service of courier.
+                            </span></p>
+                          <p style="padding-left: 30px;">&nbsp;</p>
+                        </div>
+                      </div>
+                      <!--  -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

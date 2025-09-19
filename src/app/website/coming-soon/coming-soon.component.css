@@ -1,0 +1,25 @@
+.sidebar {
+    background-color: #f7f7f7;
+     margin-top: 0px; 
+}
+
+.paginage{
+    float: right;
+}
+
+
+
+@media only screen and (max-width: 1024px){
+    .category-products  {
+      margin-top: 12px;
+   } 
+   .titlemobile h1, .titlemobile strong, .titlemobile a {
+        font-size: 13px; 
+        color: #088C5B; 
+        text-transform: capitalize; 
+        line-height: 21px; 
+        display: inline-block; 
+        padding: 0px; 
+        margin: 0px; 
+   }
+}

@@ -1,0 +1,210 @@
+<div class="main-container col1-layout">
+  <div class="main">
+    <div class="breadcrumbs">
+      <ul>
+        <li class="home">
+          <a routerLink="/" title="Go to Home Page">Home</a>
+          <span>/ </span>
+        </li>
+        <li class="cms_page">
+          <strong>Order Tracking - bookandread.com</strong>
+        </li>
+      </ul>
+    </div>
+    <div class="col-main">
+      <div class="std">
+        <div class="my-trackingorder">
+          <div id="track-order">
+            <div class="page-title-mobile box-mobile">
+              <a class="a-back" title="Account Menu" href="">
+                Account Menu
+              </a>
+            </div>
+            <div class="page-title title-icon tracking_order">
+              <h1>Track Your Order</h1>
+            </div>
+
+            <form [formGroup]="trackOrderForm" (ngSubmit)="onSubmit()" style="margin-bottom: 20px" name="track_order"
+              id="track_order">
+              <ul class="form-list">
+                <li class="field">
+                  <label for="order_id" class="required"><em>*</em>Your Order Number</label>
+                  <div class="input-box">
+                    <input type="text" formControlName="orderNo" class="input-text required-entry validation-passed" />
+                  </div>
+                </li>
+              </ul>
+              <div class="buttons-set">
+                <button type="submit" class="button validation-passed" title="Track Order" id="track">
+                  <span><span>Track Order</span></span>
+                </button>
+              </div>
+            </form>
+          </div>
+          <div *ngIf="orderInfoForm" id="oderinfo" class="order-info-message">
+            <div class="page-title title-buttons title-icon orders">
+              <h1>Order <strong>{{ orderData.order_no }}</strong>
+                <span class="pull-right">
+                  <span class="date-order h3">
+                    <span> Date : {{ orderData.created_at | date: 'dd/MM/yyyy' }} </span>
+                  </span>
+                  <span class="status-order">
+                    <span [ngClass]="{'custom-select1':orderData.order_status==1}" *ngIf="orderData.order_status==1">pending</span>
+                    <span [ngClass]="{'custom-select2':orderData.order_status==2}" *ngIf="orderData.order_status==2">confirm</span>
+                    <span [ngClass]="{'custom-select3':orderData.order_status==3}" *ngIf="orderData.order_status==3">shipping</span>
+                    <span [ngClass]="{'custom-select4':orderData.order_status==4}" *ngIf="orderData.order_status==4">complete</span>
+                    <span [ngClass]="{'custom-select5':orderData.order_status==5}" *ngIf="orderData.order_status==5">cancel</span>
+                  </span>
+                </span>
+              </h1>
+            </div>
+            <div class="order-detail-view">
+              <table class="
+                    data-table
+                    table-style1 table-style1-1 table-mobile-style2
+                  " id="my-orders-table" summary="Items Ordered">
+                <colgroup>
+                  <col />
+                  <col width="1" />
+                  <col width="1" />
+                  <col width="1" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th class="box-mobile2 a-center">Qty</th>
+                    <th class="a-center">Price</th>
+                    <th class="box-desktop2 a-center">Qty</th>
+                    <th class="subtotal a-center">Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border" id="order-item-row-447454" *ngFor="let item of items">
+                    <td>
+                      <div class="product-image">
+                        <a  [routerLink]="['/'+item.book.slug+'/'+item.book.isbn_number+'/details']" 
+                          title="WAR ON PEACE: THE DECLINE OF AMERICAN INFLUENCE">
+                          <img id="product-collection-image-447454"
+                            src="{{ item.book.image_path }}" />
+                        </a>
+                      </div>
+                      <div class="product-info">
+                        <h3 class="product-name">
+                          {{ item.book.name }}
+                        </h3>
+                        <div class="product-author">By {{ item.book.author_books[0].name }}</div>
+                        <div class="sku">ISBN: {{ item.book.isbn_number }} </div>
+                        <div class="delivery">
+                          <span>3-5 Business days</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="box-mobile2 a-center" data-rwd-label="Qty">
+                      <span class="nobr">
+                        Ordered: <strong>{{ item.book.quantity }}</strong><br />
+                      </span>
+                    </td>
+                    <td class="td-price a-center" data-rwd-label="Price">
+                      <span class="price-incl-tax">
+                        <span class="cart-price">
+                          <span class="price">{{( item.book.discount_type==='flat'? (item.book.sell_price-item.book.discount) : item.book.sell_price-(item.book.sell_price*(item.book.discount/100))).toFixed(2)}} TK</span><!--                     -->
+                        </span>
+                      </span>
+                    </td>
+                    <td class="box-desktop2 a-center" data-rwd-label="Qty">
+                      <span class="nobr">
+                        Ordered: <strong>{{ item.quantity }}</strong><br />
+                      </span>
+                    </td>
+                    <td class="subtotal a-center" data-rwd-label="Subtotal">
+                      <span class="price-incl-tax">
+                        <span class="cart-price">
+                          <span class="price">{{ (( item.book.discount_type==='flat'? (item.book.sell_price-item.book.discount) : item.book.sell_price-(item.book.sell_price*(item.book.discount/100))) * item.quantity).toFixed([2])}} TK</span>
+                        </span>
+                      </span>
+                      <div class="discount-code"></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="box-right">
+                <table class="data-table table-style1">
+                  <tfoot>
+                    <tr class="subtotal">
+                      <td colspan="3" class="a-right">Subtotal</td>
+                      <td class="last a-right">
+                        <span class="price">{{ orderData.sub_total_price }} TK</span>
+                      </td>
+                    </tr>
+                  
+                    <tr class="grand_total">
+                      <td colspan="3" class="a-right">
+                        <strong>Total Discount </strong>
+                      </td>
+                      <td class="last a-right">
+                        <strong><span class="price">{{orderData.total_discount.toFixed(2)}} TK</span></strong>
+                      </td>
+                    </tr>
+                    
+                    <tr class="shipping">
+                      <td colspan="3" class="a-right">
+                        Shipping &amp; Handling
+                      </td>
+                      <td class="last a-right">
+                        <span class="price">{{orderData.shipping_fee }} </span>
+                      </td>
+                    </tr>
+                    <!-- <tr>
+                      <td colspan="3" class="a-right">Tax</td>
+                      <td class="last a-right">
+                        <span class="price">0 tk</span>
+                      </td>
+                    </tr> -->
+                    <tr class="grand_total_incl">
+                      <td colspan="3" class="a-right">
+                        <strong>Grand Total </strong>
+                      </td>
+                      <td class="last a-right">
+                        <strong><span class="price">{{ orderData.sub_total_price + orderData.shipping_fee }} TK</span></strong>
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+              <div class="box-left">
+                <div class="box">
+                  <div class="box-title">Shipping Address</div>
+                  <div class="box-content">
+                    <address>
+                      <span>Name: {{ orderData.shipping_name }} </span>
+                      <br />
+                      Phone: {{orderData.shipping_phone }}<br />
+                      Address: {{ orderData.shipping_address }}<br />
+                    </address>
+                  </div>
+                </div>
+
+                <div class="box">
+                  <div class="box-title">Shipping Method</div>
+                  <div class="box-content">
+                    DELIVERY - Cash On Delivery
+                  </div>
+                </div>
+                <!-- <div class="box box-payment">
+                    <div class="box-title">Payment Method</div>
+                    <div class="box-content">
+                      <p>Credit Card</p>
+                    </div>
+                  </div> -->
+              </div>
+            </div>
+          </div>
+          <div *ngIf="orderNotFound">
+            <h2>Sorry, Order not found! </h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

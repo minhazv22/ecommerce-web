@@ -1,0 +1,29 @@
+.hot-news .box-news .title-tabs li a {
+    padding: 4px 6px;
+}
+.sellerDisplay{
+    display: none !important;
+}
+/* .home-cats {
+    position: relative;
+}
+
+.home-cats, .highlight {
+    width: 100%;
+}
+
+
+
+.home-cats .home-cat-menu.fixed {
+    position: fixed;
+    left: 50%;
+    margin-left: -650px;
+    top: 25px;
+    z-index: 1;
+}
+
+.hrow{
+    position: absolute;
+    top: 0;
+    left: 0;
+} */

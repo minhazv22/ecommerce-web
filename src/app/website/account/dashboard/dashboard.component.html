@@ -1,0 +1,52 @@
+<div class="my-account">
+    <div class="dashboard">
+      <div class="page-title title-icon account">
+        <h1>
+          Hello, <strong>{{_configService.user.name}} </strong>
+        </h1>
+        <!-- <div class="your-point">You have <span>0 point(s),</span><span>0 credit(s)</span></div> -->
+      </div>
+      <div class="box-account box-info">
+        <p><a href=" promotions.html"><img
+              src="#"
+              alt=""></a></p>
+        <div class="col2-set addresses-list">
+          <div class="col-6 float-left hidephone">
+  
+            <h2 class="title-account-style2">My Information</h2>
+            <ol>
+              <li class="item">
+                <h3 class="title-account-style1">
+                  Contact information <a class="a-edit" title="Edit" routerLink="/customer/account/edit/">Edit</a>
+                </h3>
+                <div class="addresses-content">
+                  <address>
+                    Name: {{_configService.user.name}} <br>
+                    Email: {{_configService.user.email}}<br>
+                  </address>
+  
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="col-6 float-right hidephone">
+  
+            <h2 class="title-account-style2">My Address</h2>
+            <ol>
+              <li class="item">
+                <h3 class="title-account-style1">
+                  Shipping Address <a class="a-edit" title="Edit" routerLink="address">Edit</a>
+                </h3>
+                <div class="addresses-content">
+                  <address *ngIf="!shippingData">You have not set a default shipping address.</address>
+                  <address *ngIf="shippingData">Shipping name: {{ _configService.user.shipping_name }}</address>
+                  <address *ngIf="shippingData">Shipping phone: {{ _configService.user.shipping_phone1 }}</address>
+                  <address *ngIf="shippingData">Shipping address: {{ _configService.user.shipping_address }}</address>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

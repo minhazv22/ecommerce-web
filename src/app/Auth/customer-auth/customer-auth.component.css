@@ -1,0 +1,48 @@
+.social-login button {
+  margin: 10px 22% 0PX;
+  width: 56%;
+  border: none;
+}
+
+.social-login {
+  color: #fff;
+}
+
+.google {
+  background-color: #DE4935;
+  color: #fff;
+  padding: 10px 0;
+  border-radius: 3px;
+}
+
+.facebook {
+  background-color: #44659B;
+  color: #fff;
+  padding: 10px 0;
+  border-radius: 3px;
+}
+
+
+@media screen and (max-width: 1024px) {
+  .social-login {
+    margin: 10px 0% 0PX;
+    width: 100%;
+    border: none;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .social-login button {
+    margin: 10px 2% 0PX;
+    width: 96%;
+    border: none;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .social-login button {
+    margin: 10px 0% 0PX;
+    width: 100%;
+    border: none;
+  }
+}

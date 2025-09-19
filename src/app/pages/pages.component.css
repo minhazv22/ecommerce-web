@@ -1,0 +1,163 @@
+.ng-sidebar {
+  padding: 10px 15px;
+}
+
+.categoryitems {
+  display: none;
+}
+
+::ng-deep .ng-sidebar{
+  display: none;
+}
+
+.sticky-right{
+  margin-right: 14px;
+  width: 30px;
+}
+
+@media only screen and (max-width: 1024px) {
+
+  .nav li img{
+    height: 13px;
+    margin-right: 0px;
+    margin-bottom:-16px;
+    margin-left: -30px;
+  }
+  .nav li.level0.parent .arrow:before {
+    width: 8px;
+    height: 8px;
+    content: "";
+    position: absolute;
+    border-bottom: solid 1px #929292;
+    border-right: solid 1px #929292;
+    transform: rotate(45deg);
+    top: 50%;
+    right: 50%;
+    margin-top: -5px;
+    margin-right: -5px;
+  }
+
+  .nav li.level0.parent .arrow2:before {
+    width: 8px;
+    height: 8px;
+    content: "";
+    position: absolute;
+    border-bottom: solid 1px #929292;
+    border-right: solid 1px #929292;
+    transform: rotate(225deg);
+    top: 50%;
+    right: 50%;
+    margin-top: -5px;
+    margin-right: -5px;
+  }
+
+  .menu-content {
+    padding-left: 10px;
+    padding-right: 10px;
+    background-color: #ffffff;
+  }
+
+  .nav {
+    display: block;
+    flex-wrap: wrap;
+    padding-left: 0;
+    margin-bottom: 0;
+    list-style: none;
+  }
+
+  .mCSB_inside>.mCSB_container {
+    margin-right: 3px solid #f7f7f7;
+  }
+
+  .box-top-links {
+    padding: 25px 10px 0;
+  }
+
+  #disnone:before {
+    top: 15px;
+    left: 5px;
+    display: none;
+  }
+  .fa-home{
+    color: gray;margin-right: 16px; margin-left: -30px;
+  }
+  .fa-phone{
+    color: gray;margin-right: 16px; margin-left: -30px;
+  }
+  .fa-book-open{
+        color: gray;
+    margin-right: 18px;
+    margin-left: 4px;
+  }
+
+}
+
+@media screen and (max-width:1024px) {
+  ng-sidebar-container {
+    height: 100vh;
+    display: block;
+    position: relative;
+  }
+
+  ::ng-deep .ng-sidebar {
+    display: block;
+    width: 50%;
+    background-color: #ffffff;
+    z-index: 10000;
+    overflow-y: scroll;
+  }
+
+  .ng-sidebar__content {
+    position: absolute;
+    left: 50%;
+    top: 0;
+  }
+
+  .overlay {
+    position: fixed;
+    width: 50%;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 18689696960;
+    cursor: pointer;
+  }
+}
+
+@media screen and (max-width:480px) {
+  ng-sidebar-container {
+    height: 100vh;
+    display: block;
+    position: relative;
+  }
+
+  ::ng-deep .ng-sidebar {
+    display: block;
+    width: 80%;
+    background-color: #ffffff;
+    z-index: 10000;
+    overflow-y: scroll;
+  }
+
+  .ng-sidebar__content {
+    position: absolute;
+    left: 80%;
+    top: 0;
+  }
+
+  .overlay {
+    position: fixed;
+    width: 20%;
+    height: 100%;
+    top: 0;
+    left: 80%;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 18689696960;
+    cursor: pointer;
+  }
+}

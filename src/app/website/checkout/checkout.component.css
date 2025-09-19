@@ -1,0 +1,80 @@
+ .col-md-8{
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+.top-checkout .link-to-cart:before {
+    width: 22px;
+    height: 22px;
+    content: "";
+    position: absolute;
+    border-bottom: solid 3px #898989;
+    border-left: solid 3px #898989;
+    -webkit-transform: rotate(
+45deg);
+    -moz-transform: rotate(45deg);
+    -o-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(
+45deg);
+    top: 9px;
+    left: 0px;
+    margin-left: 9px;
+}
+.top-checkout {
+    position: relative;
+    float: left;
+    width: 100%;
+    padding: 20px 0 15px;
+    border-bottom: solid 1px #088C5B;
+}
+.top-checkout .link-to-cart {
+    float: left;
+    width: 55px;
+    font-size: 12px;
+    color: #898989;
+    text-transform: uppercase;
+    padding-top: 40px;
+    position: relative;
+    margin-top:8px;
+  }
+  .top-checkout .link-logo {
+    float:left;
+  } 
+
+ 
+  
+ @media screen and (max-width: 1024px){
+    .col-right .sidebar{
+        margin-top: 360px !important;
+    }
+ }
+
+ @media screen and (max-width: 480px){
+    .btn-login{
+       margin-left: 30px;
+       
+    }
+    .btn-payment{
+        display: block;
+        width: 100% !important;
+        padding: 0;
+        margin-bottom: 30px ;
+        float: none;
+        
+    }
+    .mastercheckout_main .buttons-set{
+        width: 78%;
+        padding: 0;
+        margin:10px 58px ;
+        /* float: none; */
+    }
+    .cart-info {
+        margin-top: 735px !important;
+    }
+ }
+
+
+
+
+
+

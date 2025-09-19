@@ -1,0 +1,41 @@
+<div class="col-main">
+                                        
+    <div class="my-account"><div id="track-order">
+      <div class="page-title-mobile box-mobile">
+        <a class="a-back" title="Account Menu" href=" customer/account/">
+          Account Menu    </a>
+      </div>
+      <div class="page-title title-icon tracking_order">
+        <h1>Track Your Order </h1>
+      </div>
+    
+      <form style="margin-bottom: 20px" name="track_order" id="track_order" action="" method="post" onsubmit="sendAjax('track_order', ' trackorder/index/trackingOrder/'); return false;">
+        <ul class="form-list">
+          <li class="field">
+            <label for="email_address" class="required"><em>*</em>Your Email</label>
+            <div class="input-box">
+              <input type="text" name="email" id="email_address" value="sct@gmail.com" title="Email Address" class="input-text validate-email required-entry">
+            </div>
+          </li>
+          <li class="field">
+            <label for="order_id" class="required"><em>*</em>Your Order Number</label>
+            <div class="input-box">
+              <input type="text" name="order_id" id="order_id" value="" title="" class="input-text required-entry">
+            </div>
+          </li>
+    
+        </ul>
+        <div class="buttons-set">
+                    <input type="hidden" name="form_tracking_key" id="form_tracking_key" value="acce6a46b82eac384f0160afbd687d04">  
+            <button type="submit" class="button" title="Track Order" id="track">
+            <span><span>Track Order</span></span>
+          </button>
+        </div>
+      </form>
+    </div>
+    <div id="oderinfo" class="order-info-message"></div>
+    
+    <div class="buttons-set tracking">
+      <p class="back-link"><a id="backLink" title="Back" href="javascript:void(0)"><small>« </small>Back</a></p>
+    </div>
+   </div>                </div>

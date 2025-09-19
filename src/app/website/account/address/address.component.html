@@ -1,0 +1,106 @@
+<div class="my-account">
+  <div class="page-title-mobile box-mobile">
+    <a class="a-back" title="Address Book" href=" customer/address/">
+      Address Book </a>
+  </div>
+  <div class="page-title title-icon address_book">
+    <h1>New Address Book</h1>
+  </div>
+  <form [formGroup]="shippingAndBillingForm" (ngSubmit)="onSubmit()">
+    <div class="fieldset">
+      <div class="container ml-2">
+        <div class="row" style="background-color: #fff;">
+          <div class="col-md-6 ml-2">
+            <ul class="form-list">
+              <div id="checkout_shipping" class="mt-3">
+                <h3 class="mastercheckout-title1">Shipping Information</h3>
+                <div action="" id="co-shipping-form">
+                  <ul class="form-list">
+                    <li id="shipping-new-address-form">
+                      <input type="hidden" name="shipping[address_id]" value="" id="shipping:address_id">
+                      <ul>
+                        <!-- shipping name -->
+                        <li class="wide">
+                          <label for="shipping:street1" class="required"><em>*</em>Name:</label>
+                          <div class="input-box">
+                            <input type="text" title="Street Address" name="shipping[street][]"
+                              formControlName="shippingName" id="shipping:street1" value=""
+                              class="input-text required-entry" onchange="shipping.setSameAsBilling(false);">
+                          </div>
+                          <span class="text-danger"
+                            *ngIf="shippingAndBillingForm.get('shippingName').hasError('required') && shippingAndBillingForm.get('shippingName').touched">The
+                            name field is required.</span>
+                          <br>
+                        </li>
+                        <!-- shipping phone1 -->
+                        <li class="wide">
+                          <label for="shipping:street1" class="required"><em>*</em>Phone Number one:</label>
+                          <div class="input-box">
+                            <input type="text" title="Street Address" name="shipping[street][]"
+                              formControlName="shippingPhone1" id="shipping:street1" value=""
+                              class="input-text required-entry" pattern="^(01[346789])(\d{8})$">
+                          </div>
+                          <span class="text-danger"
+                            *ngIf="shippingAndBillingForm.get('shippingPhone1').hasError('required') && shippingAndBillingForm.get('shippingPhone1').touched">The
+                            phone number field is required.</span>
+                          <span class="text-danger"
+                            *ngIf="shippingAndBillingForm.get('shippingPhone1').hasError('pattern') && shippingAndBillingForm.get('shippingPhone1').touched">The
+                            phone number should be valid.</span>
+                          <br>
+                        </li>
+                        <!-- shipping address -->
+                        <li class="wide">
+                          <label for="shipping:street1" class="required"><em>*</em>Address:</label>
+                          <div class="input-box">
+                            <input type="text" title="Street Address" name="shipping[street][]"
+                              formControlName="shippingAddress" id="shipping:street1" value=""
+                              class="input-text required-entry" onchange="shipping.setSameAsBilling(false);">
+                          </div>
+                          <span class="text-danger"
+                            *ngIf="shippingAndBillingForm.get('shippingAddress').hasError('required') && shippingAndBillingForm.get('shippingAddress').touched">The
+                            address field is required.</span>
+                        </li>
+                        <!-- shipping city -->
+                        <li class="field shipping-city">
+                          <label for="shipping:city">City:</label>
+                          <div class="input-box">
+                            <input type="text" formControlName="shippingCity" title="District" class="input-text "
+                              id="shipping:city">
+                          </div>
+                        </li>
+                        <!-- shipping subdistrict -->
+                        <li class="field shipping-subdistrict-id">
+                          <label for="shipping:district">Sub District:</label>
+                          <div class="input-box">
+                            <input type="text" formControlName="shippingSubdistrict" value="" title="Subdistrict"
+                              class="input-text ">
+                          </div>
+                        </li>
+
+
+                        <li class="no-display"><input type="hidden" name="shipping[save_in_address_book]" value="1">
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                  <div id="shipping-buttons-container">
+                    <span id="shipping-please-wait" class="please-wait" style="display:none;">
+                      <img src="#" alt="Loading next step..." title="Loading next step..." class="v-middle"> Loading
+                      next
+                      step...
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="buttons-set">
+      <button type="submit" title="Save Address" class="button"
+        [disabled]="!shippingAndBillingForm.valid"><span><span>Save</span></span></button>
+      <p class="back-link"><a routerLink="/"><small>« </small>Back</a></p>
+    </div>
+  </form>
+</div>

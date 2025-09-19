@@ -1,0 +1,51 @@
+.card {
+    border: 1px solid #fff;
+}
+
+
+@media only screen and (max-width: 1024px){
+    .my-account {
+        background: #fff;
+        padding: 20px;
+        overflow: hidden;
+        border-top: 20px solid #f7f7f7;
+    }
+
+    .my-account{
+        background: #fff;
+        padding: 10px;
+        overflow: hidden;
+        border-top: 20px solid #f7f7f7;
+    }
+
+
+     /* .page-title.title-icon h1:before {
+         position: none;
+         left: 0px;
+        top: 50%;
+        height: 26px;
+        margin-top: -3px;
+        width: 30px;
+        background-size: 145px auto;
+    } */
+    .page-title-mobile a.a-back {
+        width: auto;
+        padding-left: 15px;
+        text-indent: 0;
+        display: none;
+    }
+    
+    .products-grid .product-name, .products-list .product-name{
+        font-family: Roboto, "Helvetica Neue", sans-serif;
+        font-size: 12px;    
+    }
+    .products-grid .price-box {
+        color: #a0a0a0;
+        font-size: 13px;
+        margin: 0 0 5px;
+        margin-top: -7px;
+        margin-bottom: -3px;
+        font-size: 10px;
+    }
+
+}

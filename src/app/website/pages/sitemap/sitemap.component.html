@@ -1,0 +1,144 @@
+<div class="main-container col1-layout">
+  <div class="main">
+    <div class="breadcrumbs">
+      <ul>
+        <li class="home">
+          <a href="#" title="Go to Home Page">Home</a>
+          <span>/ </span>
+        </li>
+        <li class="cms_page">
+          <strong>Site map</strong>
+        </li>
+      </ul>
+    </div>
+    <div class="col-main">
+      <div id="amfpc-global_messages"></div>
+      <div class="std">
+        <div id="amfpc-messages"></div>
+
+        <!-- <div class="side_address">
+                    <div class="left_address">
+                        <h2>Book And Read  LTD.</h2>
+                        <address>
+                            <p>House #39, 1st Floor, Rood#17/A, Block-E, Banani</p>
+                            <p>Phone: 01981999981</p>
+                           
+                            <p>Email:contact.bookandread@gmail.com</p>
+                        </address>
+                        <div class="nav_left">
+                            <ul>
+                                <li><a href="#">Corporate Info</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div> -->
+
+        <!-- <div>
+                    <h1>{{ title }}</h1>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.7157051086397!2d90.40211681498215!3d23.79313598456827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70e0d75e61f%3A0xce14a64ca407cd22!2sRd%20No%2017%2C%20Dhaka%201212!5e0!3m2!1sen!2sbd!4v1631600538358!5m2!1sen!2sbd" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                  </div> -->
+        <!-- <br> -->
+        <!-- <a style="color: #0000ff; text-align: left;" href="https://goo.gl/maps/TLt2bJCPpMGgNxkT9">View larger map</a> -->
+        <table width="100%;">
+          <tbody>
+            <tr>
+              <td>&nbsp;</td>
+              <td colspan="3" valign="bottom" bgcolor="#CCCCCC"><span style="font-size: large;"><strong>&nbsp;English
+                      Books</strong></span></td>
+              <td>&nbsp;</td>
+            </tr>
+            <!-- english-book -->
+            <tr>
+              <td></td>
+         
+             <td>
+               <tr  class="d-inline-block"  *ngFor="let category of categories[0]" style="width: 33%;">
+                <td style="height: 40px; ; vertical-align: bottom;" width="33%"><span style="font-size: medium;">• <a
+                  title="{{ category.name }}"
+                  [routerLink]="['/english-book/'+category.slug]">{{category.name}}</a></span></td>
+               </tr>
+               <tr class="d-inline-block" *ngFor="let category of categories[1]" style="width: 33%;">
+                <td style="height: 40px; ; vertical-align: bottom;" width="33%"><span style="font-size: medium;">• <a
+                  title="{{ category.name }}"
+                  [routerLink]="['/english-book/'+category.slug]">{{category.name}}</a></span></td>
+               </tr>
+             </td>
+       
+                <td></td>
+                <td></td>
+             
+              <!-- <td style="height: 40px; ; vertical-align: bottom;" width="33%"><span style="font-size: medium;">• <a
+                    title="{{ category.name }}"
+                    [routerLink]="['/english-book/'+category.slug]">{{category.name}}</a></span></td> -->
+   
+
+            
+              <!-- <td style="height: 40px; ; vertical-align: bottom;" width="33%"><span style="font-size: medium;">• <a
+                    title="{{ category.name }}"
+                    [routerLink]="['/english-book/'+category.slug]">{{category.name}}</a></span></td> -->
+      
+            </tr>
+            <br>
+            <!-- bangla-books -->
+            <tr>
+              <td>&nbsp;</td>
+              <td colspan="3" valign="bottom" bgcolor="#CCCCCC"><span style="font-size: large;"><a
+                    routerLink="/bangla-books"><strong>&nbsp;Bangla
+                      Books</strong></a></span></td>
+              <td>&nbsp;</td>
+            </tr>
+            <br>
+            <!-- new-arrivals -->
+            <tr>
+              <td>&nbsp;</td>
+              <td colspan="3" valign="bottom" bgcolor="#CCCCCC"><span style="font-size: large;"><a routerLink="/new-arrivals"><strong>&nbsp;New
+                    Arrivals</strong></a></span></td>
+              <td>&nbsp;</td>
+            </tr>
+            <br>
+            <!-- new-release -->
+            <tr>
+              <td>&nbsp;</td>
+              <td colspan="3" valign="bottom" bgcolor="#CCCCCC"><span style="font-size: large;"><a routerLink="/new-release"><strong>&nbsp;New 
+                    Releases</strong></a></span></td>
+              <td>&nbsp;</td>
+            </tr>
+            <br>
+            <!-- best-sellings -->
+            <tr>
+              <td>&nbsp;</td>
+              <td colspan="3" valign="bottom" bgcolor="#CCCCCC"><span style="font-size: large;"><a routerLink="/best-sellings"><strong>&nbsp;Best
+                    Sellings</strong></a></span></td>
+              <td>&nbsp;</td>
+            </tr>
+            <br>
+            <!-- new-york-times-best-sellings -->
+            <tr>
+              <td>&nbsp;</td>
+              <td colspan="3" valign="bottom" bgcolor="#CCCCCC"><span style="font-size: large;"><a routerLink="/new-york-times-best-sellings"><strong>&nbsp;New York Times Best Sellings
+                    </strong></a></span></td>
+              <td>&nbsp;</td>
+            </tr>
+            <br>
+            <!-- own-publication -->
+            <tr>
+              <td>&nbsp;</td>
+              <td colspan="3" valign="bottom" bgcolor="#CCCCCC"><span style="font-size: large;"><a routerLink="/own-publication"><strong>&nbsp;Own Publication
+                    books</strong></a></span></td>
+              <td>&nbsp;</td>
+            </tr>
+            <br>
+            <!-- stationery -->
+            <tr>
+              <td>&nbsp;</td>
+              <td colspan="3" valign="bottom" bgcolor="#CCCCCC"><span style="font-size: large;"><a routerLink="/stationery"><strong>&nbsp;Stationery
+                    </strong></a></span></td>
+              <td>&nbsp;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

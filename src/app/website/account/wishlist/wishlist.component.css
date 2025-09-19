@@ -1,0 +1,87 @@
+.my-account {
+    background: #fff;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.products-grid .product-name, .products-list .product-name {
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    margin-bottom: 5px;
+    font-size: 15px;
+    color: #252525;
+    font-family: 'RsuRegular';
+    font-weight: normal;
+    line-height: 20px;
+}
+@media only screen and (max-width: 1024px){
+    .my-account {
+        background: #fff;
+        padding: 20px;
+        overflow: hidden;
+        border-top: 20px solid #f7f7f7;
+    }
+
+    .my-account{
+        background: #fff;
+        padding: 10px;
+        overflow: hidden;
+        border-top: 20px solid #f7f7f7;
+    }
+    .my-wishlist .products-grid .product-info {
+        float: left;
+        width: 75%;
+        padding: 0px 10px;
+        text-align: left;
+    }
+
+    .page-title.title-icon h1:before {
+        content: "";
+        position: absolute;
+        left: 0px;
+        top: 50%;
+        height: 26px;
+        margin-top: -3px;
+        width: 30px;
+        background-size: 145px auto;
+    }
+    .page-title-mobile a.a-back {
+        width: auto;
+        padding-left: 15px;
+        text-indent: 0;
+        display: none;
+    }
+    .my-wishlist .products-grid li.item {
+        float: left;
+        width: 100%;
+        margin: 0px;
+        padding: 0px 0; 
+        border-bottom: solid 1px #ebebeb;
+    }
+    .products-grid .product-name, .products-list .product-name{
+        font-family: Roboto, "Helvetica Neue", sans-serif;
+        font-size: 12px;    
+    }
+    .products-grid .price-box {
+        color: #a0a0a0;
+        font-size: 13px;
+        margin: 0 0 5px;
+        margin-top: -7px;
+        margin-bottom: -3px;
+        font-size: 10px;
+    }
+    .my-wishlist .item .btn-remove-style1 {
+        background-position: -80px -190px;
+        opacity: 0.6;
+        background-size: 100px auto;
+        top: 10px;
+        margin-right: -2px;
+    }
+    .my-wishlist .products-grid li.item {
+        float: left;
+        width: 100%;
+        margin: 0px;
+        padding: 0px 0;
+        border-bottom: solid 1px #ebebeb;
+        padding-top: 10px;
+    }
+}

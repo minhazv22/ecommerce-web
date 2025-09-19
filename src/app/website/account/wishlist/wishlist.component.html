@@ -1,0 +1,145 @@
+<div class="my-account">
+  <div class="my-wishlist">
+    <div class="page-title-mobile box-mobile">
+      <a class="a-back" title="Account Menu" href="  customer/account/">
+        Account Menu </a>
+    </div>
+    <div class="page-title title-icon wishlist">
+      <h1>My Wishlist</h1>
+    </div>
+
+    <form *ngIf="wish_list == 0" id="wishlist-view-form" action=" wishlist/index/update/wishlist_id/50103/" method="post">
+      <div class="fieldset">
+            <p class="wishlist-empty">You have no items in your wishlist.</p>
+      </div>
+    </form>
+
+    <form *ngIf="wish_list != 0" id="wishlist-view-form" action="  wishlist/index/update/wishlist_id/50103/"
+      method="post">
+      <div class="fieldset">
+        <input name="form_key" type="hidden" value="BuV9I4iGqhkzT0M6">
+        <ul class="products-grid products-grid--max-4-col">
+          <li *ngFor="let wishlist of wish_list " class="item">
+            <a style="cursor: pointer;" (click)="removeWishlistItem(wishlist.uuid)" title="Remove Item" class="btn-remove-style1">Remove item</a>
+            <div class="productlabel-wrap product-image">
+              <div class="product-image-content">
+                <a [routerLink]="['/'+wishlist.book.slug+'/'+wishlist.book.isbn_number+'/details']" title="{{wishlist.book.name}}">
+                  <img
+                    src="{{wishlist.book.image_path}}" alt="{{wishlist.book.name}}">
+                </a>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">
+                <a [routerLink]="['/'+wishlist.book.slug+'/'+wishlist.book.isbn_number+'/details']"
+                  title="MATHS OF LIFE AND DEATH, THE">{{wishlist.book.name}}</a>
+              </h3>
+              <div class="product-author">
+                <span>By </span> {{wishlist.book.author_books[0].name}}
+              </div>
+              <div class="sku box-mobile">
+                <span class="label">ISBN:</span> {{wishlist.book.isbn_number}}
+              </div>
+
+
+              <div class="cart-cell" style="display: none;">
+                <div class="add-to-cart-alt">
+                  <input type="text" pattern="\d*" class="input-text qty validate-not-negative-number" name="qty[88549]"
+                    value="1">
+                </div>
+              </div>
+              <div class="price-box">
+                <p class="special-price">
+                  <span class="price-label">Special Price</span>
+                  <span class="price" id="product-price-216839">
+                    <span *ngIf="wishlist.book.discount==null">
+                      {{wishlist.book.sell_price}}
+                    </span>
+                    <span *ngIf="wishlist.book.discount!=null">
+                         {{
+                          (wishlist.book.discount_type==='flat'?
+                          wishlist.book.sell_price-wishlist.book.discount :
+                          wishlist.book.sell_price-(wishlist.book.sell_price*(wishlist.book.discount/100))).toFixed([2])
+                         }} tk
+                      </span>
+                  </span>
+                </p>
+                <p class="old-price">
+                  <span class="price-label">Normal Price</span>
+                  <span class="price" id="old-price-216839">
+                    {{wishlist.book.sell_price }} </span>
+                </p>
+              </div>
+
+              <div class="actions">
+                <div class="actions">
+                  <button type="button" title="Buy now" class="button btn-cart"
+                  (click)='addProductToCart(wishlist.book,wishlist.uuid); modalBook=wishlist.book' ><span><span>Buy now</span></span></button>
+                </div>
+              </div>
+            </div>
+          </li> 
+        </ul>
+        <div class="pager pager-no-toolbar">
+
+          <div class="count-container">
+            <p class="amount amount--no-pages">
+              <strong>2 Item(s)</strong>
+            </p>
+
+            <div class="limiter">
+              <label>Show</label>
+              <select onchange="setLocation(this.value)" title="Results per page">
+                <option value="  wishlist/?limit=8" selected="selected">
+                  8 </option>
+                <option value="  wishlist/?limit=16">
+                  16 </option>
+                <option value="  wishlist/?limit=24">
+                  24 </option>
+                <option value="  wishlist/?limit=all">
+                  all </option>
+              </select>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </form>
+
+    <form id="wishlist-allcart-form" action="  wishlist/index/allcart/" method="post">
+      <input name="form_key" type="hidden" value="BuV9I4iGqhkzT0M6">
+      <div class="no-display">
+        <input type="hidden" name="wishlist_id" id="wishlist_id" value="50103">
+        <input type="hidden" name="qty" id="qty" value="">
+      </div>
+    </form>
+  </div>
+</div>
+
+<ngx-loading-x [show]="load"></ngx-loading-x>
+ 
+ <button id="modalButton" class="hide"  (click)="setmodalData(content)"></button>
+   <ng-template #content let-modal>
+      <div class="modal-header">
+         <div class="box-messages modal-title">
+            <span>
+              You've added this item into your shopping bag    </span>
+          </div>
+      </div>
+      <div class="modal-body">
+        <h2 class="product-name">{{modalBook.name}}</h2>
+        <img class="product-image" src="{{modalBook.image_path}}">
+        
+      </div>
+      <div class="modals-footer">
+        <div class="buttons">
+         <button type="button" routerLink="/cart/checkout/" (click)="modal.close('Close click')" id="checkout" class="focus button" title="View Cart &amp; Checkout">
+           <span>View Cart &amp; Checkout</span>
+         </button>
+         <button type="button" id="continue_shopping" (click)="modal.close('Close click')" class="button" title="Continue Shopping">
+           <span>Continue Shopping</span>
+         </button>
+       </div>
+      </div>
+    </ng-template>

@@ -1,0 +1,58 @@
+.sidebar {
+    background-color: inherit;
+    margin-top: 0px; 
+}
+
+.paginage{
+    float: right;
+}
+
+@media only screen and (max-width: 1024px){
+     .category-products  {
+       margin-top: 12px;
+    } 
+    .titlemobile h1, .titlemobile strong, .titlemobile a {
+         font-size: 13px; 
+         color: #088C5B; 
+         text-transform: capitalize; 
+         line-height: 21px; 
+         display: inline-block; 
+         padding: 0px; 
+         margin: 0px; 
+    }
+}
+
+.scroolbar{
+    overflow: scroll;overflow-x: hidden;
+}
+
+#mCSB_2::-webkit-scrollbar-track
+{
+   /* -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3); */
+   background-color: #F5F5F5;
+}
+
+#mCSB_2::-webkit-scrollbar
+{
+   width: 5px;
+   background-color: #F5F5F5;
+}
+
+#mCSB_2::-webkit-scrollbar-thumb
+{
+   background-color: #dddcdc;
+   /* border: 2px solid #555555; */
+     height: 10px;
+      
+}
+#mCSB_2::-webkit-scrollbar-thumb:hover
+{
+   background-color: #4b4b4b;
+     height: 10px;
+      
+}
+element.style {
+   max-height: 185px;
+}
+
+

@@ -1,0 +1,56 @@
+/********Css For bannerads************/
+.wrap-bannerads {
+    width: 100%;
+    overflow: hidden;
+    text-align: center;
+    margin: 0px;
+  }
+  
+  /*
+  .wrap-bannerads .div-banner{background:#FFF; border:2px solid #F0F0F0; padding:5px; overflow:hidden}
+  */
+  .wrap-bannerads img {
+    max-width: 100%;
+  }
+  
+  /* Display type: Show all */
+  /*.wrap-bannerads .div-banner ul li{float:left; display:inline; margin:0 0 5px;}*/
+  /* Display type: Random */
+  .wrap-bannerads div.banner {
+    margin: 0 auto;
+  }
+  
+  .wrap-bannerads div.banner .bx-viewport {
+    /* background: #FFF; */
+  }
+  
+  .showall-banner {
+  }
+  
+  .banner {
+  }
+  
+  .allbanner {
+    width: 70%;
+    margin: 0 auto;
+  }
+  .nav .nav-primary li.level0 .bannerads-category .wrap-bannerads div.banner .bx-viewport{ width:230px!important; min-height:240px!important}
+  .nav .nav-primary li.level0 .bannerads-category .wrap-bannerads div.banner .bx-viewport ul li{}
+  .nav .nav-primary .bx-wrapper .bx-pager.bx-default-pager a{
+      background: none repeat scroll 0 0 #ccc;
+      border-radius: 10px;
+      display: block;
+      height: 10px!important;
+      margin: 0 3px;
+      padding:0!important;
+      outline: 0 none;
+      text-indent: -9999px;
+      width: 10px!important;
+  }
+  .nav .nav-primary .bx-wrapper .bx-pager.bx-default-pager a:hover,
+   .nav .nav-primary .bx-wrapper .bx-pager.bx-default-pager a.active {
+    background: #088C5B;
+  }
+  .nav .nav-primary .bx-wrapper .bx-pager.bx-default-pager{
+      bottom:-5px;
+  }

@@ -1,0 +1,184 @@
+<div class="main-container col2-left-layout">
+    <div class="main">
+        <div class="breadcrumbs">
+            <ul>
+                <li class="home">
+                    <a routerLink="/" title="Go to Home Page">Home</a>
+                    <span>/ </span>
+                </li>
+                <li class="category1751">
+                    <a routerLink="/english-book" title="">English Books</a>
+                    <span>/ </span>
+                </li>
+                <li class="category1755">
+                    <a
+                        [routerLink]="['/english-book/'+categoriesWiseBooks.slug]"><strong>{{categoriesWiseBooks.name}}</strong></a>
+                </li>
+            </ul>
+        </div>
+        <div class="col-left sidebar col-left-first">
+            <div
+                class="block block-layered-nav amshopby-collapse-enabled amshopby-filters-left block-layered-nav amshopby-collapse-enabled amshopby-filters-left--no-filters">
+                <div id="layered-nav-left">
+                    <div class="sort-by box-mobile" id="sort-by-filter"></div>
+                    <div class="block-content">
+                        <p class="block-subtitle block-subtitle--filter">
+                            <span>Filter</span>
+                        </p>
+                        <dl id="narrow-by-list">
+                            <dt class="last odd">Category</dt>
+                            <dd class="last odd mCustomScrollbar _mCS_2">
+                                <div  id="mCSB_2" class="mCustomScrollBox mCS-light mCSB_vertical mCSB_inside scroolbar" style="max-height: 185px;" tabindex="0" >
+                                    <div id="mCSB_2_container" class="mCSB_container"
+                                        style="position:relative; top:0; left:0;" dir="ltr">
+                                        <ol style="display:none;">
+                                            <li *ngFor="let category of categories"  class="amshopby-cat amshopby-cat-level-1">
+                                                <a [routerLink]="['/english-book/'+category.slug]">{{category.name}}</a>
+                                                ({{category.category_books_count}})
+                                            </li>                                                          
+                                        </ol>
+                                    </div>
+                                    <div id="mCSB_2_scrollbar_vertical"
+                                        class="mCSB_scrollTools mCSB_2_scrollbar mCS-light mCSB_scrollTools_vertical"
+                                        style="display: block;">
+                                        <div class="mCSB_draggerContainer">
+                                            <div id="mCSB_2_dragger_vertical" class="mCSB_dragger"
+                                                style="position: absolute; min-height: 30px; display: block; height: 134px; max-height: 175px;"
+                                                oncontextmenu="return false;">
+                                                <div class="mCSB_dragger_bar" style="line-height: 30px;"></div>
+                                            </div>
+                                            <div class="mCSB_draggerRail"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </dd>
+                        </dl>   
+                    </div>
+                </div>
+                <div style="display:none" class="amshopby-overlay"></div>
+            </div>
+        </div>
+        <div class="col-main">
+            <div id="amfpc-global_messages"></div>
+            <div style="display:none" class="amshopby-filters-top">
+                <div style="display:none" class="amshopby-overlay"></div>
+            </div>
+            <div class="amshopby-wrapper amshopby-filters-wrapper">
+            </div>
+            <div class="box-mobile titlemobile">
+                <a routerLink="/" class="a-back" id="backLink" title="Back">Back</a>
+                <h1>{{categoriesWiseBooks.name}}</h1>
+            </div>
+            <div id="amfpc-messages"></div>
+            <div class="amshopby-page-container" id="amshopby-page-container">
+                <div class="category-products">
+                    <ul class="products-grid products-grid--max-4-col first last odd">
+                        <li *ngFor="let book of books.data |
+                        paginate: { itemsPerPage: 24, currentPage: page, totalItems: totalItems}; let index= index;"
+                            class="item">
+                            <div class="productlabel-wrap product-image">
+                                <div class="product-image-content">
+                                    <a [routerLink]="['/'+book.slug+'/'+book.isbn_number+'/details']"
+                                        title=" {{book.name}}">
+                                        <div class="amlabel-1 amlabel-table2 top-left">
+                                            <div class="amlabel-txt2 top-right" *ngIf="book.discount!=null&& book.discount_type!=null"
+                                                style="width: 26%; background: url('../../../assets/images/icons/sales-off.png') 0px 0px no-repeat; font-size: 14px; color: rgb(255, 255, 255); text-transform: uppercase; font-weight: bold; text-align: center; padding: 1px 0px; line-height: 1.5; max-height: 43px; max-width: 100%; height: 50px;">
+                                                <div class="amlabel-txt" style="position: initial;">
+                                                    {{book.discount|number}}{{book.discount_type==='flat'?'tk':'%'}}
+                                                </div>
+                                            </div>
+                                        </div> <img  [src]="book.image_path" alt="{{book.name}}"
+                                            alt=" {{book.name}}"  (click)="_commonService.scrollTop('top')">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h2 class="product-name">
+                                    <a  [routerLink]="['/'+book.slug+'/'+book.isbn_number+'/details']"
+                                        title="BRAND NO.50: I WANT TO SET UP A STUDIO"  (click)="_commonService.scrollTop('top')">
+                                        {{book.name}} </a>
+                                </h2>
+                                <div *ngIf="book.author_books[0] != null"class="product-author">{{book.author_books[0].name}}</div>
+                                <div class="price-box">
+                                    <p class="special-price"> <span class="price-label">Special Price</span> <span
+                                            class="price">
+                                            <span *ngIf="book.discount==null">
+                                                {{book.sell_price}}
+                                            </span>
+                                            <span *ngIf="book.discount!=null">
+                                                {{
+                                                (book.discount_type==='flat'?
+                                                book.sell_price-book.discount :
+                                                book.sell_price-(book.sell_price*(book.discount/100))).toFixed([2])
+                                                }} TK
+                                            </span> </span>
+                                    </p>
+                                    <p class="old-price" *ngIf="book.discount!=null">
+                                        <span class="price-label">Normal Price</span>
+                                        <span class="price">
+                                            {{book.sell_price}} </span>
+                                    </p>
+                                </div>
+                                <div class="actions">
+                                    <button (click)='addProductToCart(book); modalBook=book' type="button"
+                                        title="Buy now" class="button btn-cart"><span><span>Buy
+                                                now</span></span></button>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                    <div *ngIf="totalItems>24" class="toolbar-bottom">
+                        <div class="toolbar">
+                            <div class="count-container">
+                                <p class="amount">
+                                    Items {{paginateFrom}} to {{paginateTo}} of {{totalItems}}
+                                <p class="amount amount--has-pages">
+
+                            </div>
+                            <div class="paginage">
+                                <div>
+                                    <pagination-controls directionLinks="true" responsive="true"
+                                        previousLabel="Previous" nextLabel="Next" directionLinks="true"
+                                        screenReaderPaginationLabel="Pagination" screenReaderPageLabel="page"
+                                        autoHide="true" screenReaderCurrentLabel="You're on page"
+                                        (pageChange)="getCategoryBookData(page = $event)"></pagination-controls>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:none" class="amshopby-overlay">
+                        <div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-left sidebar"></div>
+        </div>
+    </div>
+    <ngx-loading-x [show]="load"></ngx-loading-x>
+
+    <button id="modalButton" class="hide" (click)="setmodalData(content)"></button>
+    <ng-template #content let-modal>
+        <div class="modal-header">
+            <div class="box-messages modal-title">
+                <span>
+                    You've added this item into your shopping bag </span>
+            </div>
+        </div>
+        <div class="modal-body">
+            <h2 class="product-name">{{modalBook.name}}</h2>
+            <img class="product-image" src="{{modalBook.image_path}}">
+
+        </div>
+        <div class="modals-footer">
+            <div class="buttons">
+                <button type="button" routerLink="/cart/checkout/" (click)="modal.close('Close click')" id="checkout"
+                    class="focus button" title="View Cart &amp; Checkout">
+                    <span>View Cart &amp; Checkout</span>
+                </button>
+                <button type="button" id="continue_shopping" (click)="modal.close('Close click')" class="button"
+                    title="Continue Shopping">
+                    <span>Continue Shopping</span>
+                </button>
+            </div>
+        </div>
+    </ng-template>

@@ -1,0 +1,228 @@
+   /* Chrome, Safari, Edge, Opera */
+   input::-webkit-outer-spin-button,
+   input::-webkit-inner-spin-button {
+     -webkit-appearance: none;
+     margin: 0;
+   }
+
+   /* Firefox */
+   input[type=number] {
+     -moz-appearance: textfield;
+   }
+
+   .owl-theme .owl-nav {
+     display: none !important;
+   }
+
+   .owl-theme .owl-dots,
+   .owl-theme .owl-nav {
+     display: none !important;
+     background: none;
+   }
+
+   .owl-theme .owl-nav {
+     display: none !important;
+     background: none;
+   }
+
+   a {
+     cursor: pointer;
+   }
+
+   .ratingColor {
+     color: #FDCC0D;
+   }
+
+   .fa-star {
+     font-size: 22px;
+   }
+
+   .limitTextHeight {
+     height: 60px;
+     overflow: hidden;
+   }
+
+   .product-view .product-shop .short-description .std.hide {
+     overflow: hidden;
+     text-overflow: ellipsis;
+     max-height: 400px;
+     -webkit-line-clamp: 20;
+     -webkit-box-orient: vertical;
+     display: -webkit-box;
+     margin-bottom: 8px;
+   }
+
+   .v-mobile-bookImage {
+     display: none;
+   }
+
+   .rating-sammary .rating_wrap_start {
+     display: inline-block;
+   }
+
+   .rating-sammary .fa-star {
+     color: #FDCC0D;
+     float: left;
+   }
+
+   #customer-reviews .review-heading {
+     border-bottom: 1px solid #E6E6E6;
+     padding: 0px 0px 10px;
+     float: left;
+     width: 100%;
+   }
+
+   #customer-reviews .review-heading .ratings {
+     float: left;
+     margin: 0px 20px 0px 0;
+     margin-top: -2px;
+   }
+
+   .review-heading .ratings .rating-box {
+     width: 156px;
+     height: 25px;
+     /* background:url(../images/rating-big1.png) no-repeat; */
+     margin: 0px;
+   }
+
+   .review-heading .ratings .rating-box .rating {
+     height: 25px;
+     /* background:url(../images/rating-big2.png) no-repeat; */
+   }
+
+   #customer-reviews .review-heading .rating-sammary {
+     float: left;
+     font-size: 16px;
+     color: #000;
+     margin-right: 20px;
+     line-height: 25px;
+   }
+
+   #customer-reviews .review-heading .rating-sammary strong {
+     font-size: 18px;
+     color: #19A973;
+   }
+
+   #customer-reviews .review-heading .total-review {
+     float: left;
+     font-size: 14px;
+     color: #767676;
+     font-style: italic;
+     line-height: 25px;
+   }
+ 
+   .username .fa-star {
+      color: #FDCC0D;
+      font-size: 22px;
+   }
+
+   .username p{
+     font-size: 22px;
+   }
+   @media screen and (max-width: 1024px) {
+    .qty {
+      width: calc(100% - 70px) !important;
+    }
+
+    .v-mobile-bookImage {
+      display: block;
+    }
+
+    .box-mobile {
+      display: block !important;
+    }
+
+    .footer .box-footer-link {
+      padding-top: 0px !important;
+      position: relative;
+      padding-bottom: 5px;
+    }
+
+  }
+
+   @media screen and (max-width: 480px) {
+     .qty {
+       width: calc(100% - 70px) !important;
+     }
+
+     .v-mobile-bookImage {
+       display: block;
+     }
+
+     /* .box-mobile {
+       display: none !important;
+     } */
+
+     .footer .box-footer-link {
+       padding-top: 0px !important;
+       position: relative;
+       padding-bottom: 5px;
+     }
+
+   }
+
+   .product-view .add-to-links .link-wishlist.active:before {
+     background-image: url(../../../assets/images/icons.png);
+     background-repeat: no-repeat;
+     background-size: 100px auto;
+     text-indent: -9999px;
+     overflow: hidden;
+   }
+
+
+   .product-img-box .content-image {
+     margin: 0 auto;
+     position: relative;
+     overflow: hidden;
+     box-shadow: 0px 0px 0px 0px #8c8c8c;
+   }
+
+   @media screen and (max-width: 480px) {
+    .box-footer-link {
+      padding-top: 0px;
+      position: relative;
+      padding-bottom: 5px;
+    }
+  }
+.product-img-box {
+    background-color: white;
+}
+
+.product-view .product-essential:before {
+    background: #ffffff;
+}
+.product-view .product-img-box .box-desktop {
+  margin-top: 47px;
+}
+
+.content-image:hover {
+  transform: scale(1.4);
+}
+/* .content-image:hover text-off-book-details {
+  height: 73px;
+} */
+
+.amlabel-div .amlabel-txt {
+  padding-top: 4px;
+}
+
+/* .text-off-book-details {
+  width: 43px;
+  background: url(sales-off.png) 0px 0px no-repeat;
+  font-size: 18px;
+  color: rgb(255, 255, 255);
+  text-transform: uppercase;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.5;
+  max-height: 43px;
+  max-width: 100%;
+  height: 43px;
+} */
+
+.changedim{
+ display:none;
+}
+.percentfalse{
+  display:none;
+}

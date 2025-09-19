@@ -1,0 +1,70 @@
+<div class="main-container col2-left-layout">
+  <div class="main">
+    <div class="breadcrumbs">
+      <ul>
+        <li class="Home">
+          <a href="/" title="Home">Home</a>
+          <span>/ </span>
+        </li>
+        <li class="Account">
+          <strong>Account</strong>
+        </li>
+      </ul>
+    </div>
+    <div class="col-left sidebar col-left-first">
+      <div class="page-title-mobile box-mobile">
+        <!-- Hello, <strong>sct sct </strong> -->
+
+      </div>
+      <div class="block block-account">
+        <div class="block-content">
+          <ul>
+            <li  [routerLinkActive]="['current']" [routerLinkActiveOptions]="{exact:true}">
+              <a class="account" routerLink="/customer/account">
+              <strong style="color: black;">
+               Account Dashboard
+              </strong>
+            </a>
+            </li>
+          <li [routerLinkActive]="['current']"  [routerLinkActiveOptions]="{exact:true}">
+              <a class="account_edit" routerLink="/customer/account/edit">Account Information</a>
+            </li>
+            <li [routerLinkActive]="['current']" [routerLinkActiveOptions]="{exact:true}">
+              <a class="address_book" routerLink="address">Address Book</a>
+            </li>
+           <li [routerLinkActive]="['current']" [routerLinkActiveOptions]="{exact:true}">
+              <a class="orders" routerLink="order" >My Order</a>
+            </li>
+             <!--   <li>
+              <a class="ebook" routerLink="ebook" href=" customer/account/ebook/">My eBook</a>
+            </li>-->
+             <li [routerLinkActive]="['current']" [routerLinkActiveOptions]="{exact:true}">
+              <a class="wishlist" routerLink="wishlist" >My Wishlist</a>
+            </li> 
+           <!--<li>
+              <a class="reviews" routerLink="reviews" href=" review/customer/">My Product Review</a>
+            </li>
+            <li>
+              <a class="rewardpoints" routerLink="rewardpoints" href=" rewardpoints/index/points/">Reward Point(s) /
+                Store Credit</a>
+            </li>
+            <li>
+              <a class="tracking_order" routerLink="tracking_order" href=" trackorder/">Track My Order</a>
+            </li>
+            <li>
+              <a class="referral" routerLink="referral" href=" rewardpoints/index/referral/">Invited Friend</a>
+            </li> -->
+            <li class="logout"><a title="Signout" (click)="logout()" href="javascriot:void(0)">Signout</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  <div class="col-main">
+    
+      
+      <router-outlet></router-outlet>
+    </div> 
+    <div class="col-left sidebar"></div>
+  </div>
+</div>

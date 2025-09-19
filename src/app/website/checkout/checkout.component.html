@@ -1,0 +1,698 @@
+<div class="top-main top-checkout">
+  <div id="checkout_title " class="checkout_title">
+    <div class="container">
+      <div class="checkout_title_left">
+        <a class="link-to-cart" title="Cart" routerLink="/cart/checkout">Cart</a>
+        <a class="link-logo" title="Go to homepage" routerLink=''>
+          <img width="220px" height="66apx" alt="logo" src="../../../assets/images/Books&Read-1.svg">
+        </a>
+      </div>
+      <div class="list-steps">
+        <div id="mastercheckout-login" class="mastercheckout_step_deault  mastercheckout_step_active"
+          onclick="step_click(this,'login')">
+          <div class="content">
+            <div id="login" class="mastercheckout_active">
+              <span>1 </span>
+            </div>
+            <span>address</span>
+          </div>
+        </div>
+        <div id="mastercheckout-payment" class="mastercheckout_step_deault  mastercheckout_step_passive"
+          onclick="step_click(this,'payment')">
+          <div class="content">
+            <div id="payment" [ngClass]="{'red': button2Show || button3Show}">
+              <span >2 </span>
+            </div>
+            <span [ngClass]="{'sTitle': button2Show || button3Show}">shipping &amp; payment</span>
+          </div>
+        </div>
+        <div id="mastercheckout-review" class="mastercheckout_step_deault  mastercheckout_step_passive"
+          onclick="step_click(this,'review')">
+          <div class="content">
+            <div id="review" [ngClass]="{'red': button3Show}">
+              <span>3 </span>
+            </div>
+            <span [ngClass]="{'sTitle': button3Show}">Payment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- shipping information -->
+<div class="main-container col2-right-layout">
+  <div class="main">
+    <div class="col-main">
+      <div class="mastercheckout_main blank" style="height: autopx">
+        <div id="checkout_steps">
+          <div id="opc-login" class="section allow">
+            <div id="checkout-step-login" class="step a-item">
+              <div class="main_checkout">
+                <div id="checkout_login">
+
+                  <div id="login" *ngIf="loginFormShow">
+                    <div id="registered_login" class="mastercheckout-div-item mt-3">
+                      <h3 class="mastercheckout-title1">Login</h3>
+                      <div class="inner">
+                        <form [formGroup]="loginForm" (ngSubmit)="onSubmit1()">
+                          <div><input name="form_key" type="hidden" value="5jGkZLqellnrwWim"></div>
+                          <ul class="form-list">
+                            <li>
+                              <label for="login-email" class="required">Email Address<em>*</em></label>
+                              <div class="input-box">
+                                <input type="text" formControlName="email"
+                                  class="input-text required-entry validate-email" id="login-email"
+                                  name="login[username]" value="">
+                              </div>
+                            </li>
+                            <li>
+                              <label for="login-password" class="required">Password<em>*</em></label>
+                              <div class="input-box">
+                                <input type="password" formControlName="password" class="input-text required-entry"
+                                  id="login-password" name="login[password]">
+                              </div>
+                              <a href="#"
+                              class="f-right forgot">Forgot your password?</a>
+                            </li>
+                          </ul>
+                          <input name="context" type="hidden" value="checkout">
+                          <div class="buttons-set buttons-set-style1">
+                            <button type="submit" class="button"><span><span>Login</span></span></button>
+                            <button type="submit" (click)="loginFormShow=false;shippingFormShow=true;button2Show=true;" class="button"><span><span>Guest</span></span></button>
+                            <span class="ml-2">
+                              Don't have an account? <a routerLink="/sign-up/cart" title="Sign up now">Sign up now</a>
+                            </span> 
+                          </div>
+                          <div id="forgot-password-content"></div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="forgot_hidden" style="display:none"></div>
+                  <div id="backgroundPopup"></div>
+                </div>
+                <!-- shipping and billing entire form -->
+                <form [formGroup]='shippingAndBillingForm' (ngSubmit)="paymentStep()">
+                  <!-- shipping new form -->
+                  <div *ngIf="shippingFormShow" id="checkout_shipping" class="w-100 mt-3" >
+                    <h3 class="mastercheckout-title1">Shipping Information</h3>
+                    <div action="" id="co-shipping-form">
+                      <ul class="form-list">
+                        <li id="shipping-new-address-form">
+                          <input type="hidden" name="shipping[address_id]" value="" id="shipping:address_id">
+                          <ul>
+                              <!-- shipping name -->
+                              <li class="wide">
+                                <label for="shipping:street1" class="required"><em>*</em>Name:</label>
+                                <div class="input-box">
+                                  <input type="text" title="Street Address"
+                                    formControlName="shippingName"  value=""
+                                    class="input-text required-entry">
+                                </div>
+                                <span class="text-danger" *ngIf="shippingAndBillingForm.get('shippingName').hasError('required') && shippingAndBillingForm.get('shippingName').touched">The name field is required.</span>
+                                <br>
+                              </li>
+                                 <!-- shipping email -->
+                                 <li class="wide">
+                                  <label for="shipping:street1" class="required"><em>*</em>Email:</label>
+                                  <div class="input-box">
+                                    <input type="email" title="Street Address"
+                                      formControlName="shippingEmail"  value=""
+                                      class="input-text required-entry" pattern="^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$">
+                                  </div>
+                                  <span class="text-danger" *ngIf="shippingAndBillingForm.get('shippingEmail').hasError('required') && shippingAndBillingForm.get('shippingEmail').touched">The email field is required.</span>
+                                  <span class="text-danger" *ngIf="shippingAndBillingForm.get('shippingEmail').hasError('pattern') && shippingAndBillingForm.get('shippingEmail').touched">The email should be valid.</span>
+                                  <br>
+                                </li>
+                                <!-- shipping phone1 -->
+                            <li class="wide">
+                              <label for="shipping:street1" class="required"><em>*</em>Phone Number:</label>
+                              <div class="input-box">
+                                <input type="text" title="Street Address" name="shipping[street][]"
+                                  formControlName="shippingPhone1" id="shipping:street1" value=""
+                                  class="input-text required-entry" pattern="^(01[3456789])(\d{8})$">
+                              </div>
+                              <span class="text-danger" *ngIf="shippingAndBillingForm.get('shippingPhone1').hasError('required') && shippingAndBillingForm.get('shippingPhone1').touched">The phone number field is required.</span>  
+                              <span class="text-danger" *ngIf="shippingAndBillingForm.get('shippingPhone1').hasError('pattern') && shippingAndBillingForm.get('shippingPhone1').touched">The phone number should be valid.</span>
+                              <br>
+                            </li>
+                                <!-- shipping address -->
+                            <li class="wide">
+                              <label for="shipping:street1" class="required"><em>*</em>Address:</label>
+                              <div class="input-box">
+                                <input type="text" title="Street Address" name="shipping[street][]"
+                                  formControlName="shippingAddress" id="shipping:street1" value=""
+                                  class="input-text required-entry" onchange="shipping.setSameAsBilling(false);">
+                              </div>
+                              <span class="text-danger" *ngIf="shippingAndBillingForm.get('shippingAddress').hasError('required') && shippingAndBillingForm.get('shippingAddress').touched">The address field is required.</span>
+                            </li>
+                            <!-- shipping city -->
+                            <li class="field shipping-city">
+                              <label for="shipping:city">City:</label>
+                              <div class="input-box">
+                                <input type="text" name="shipping[city]" placeholder="District"
+                                  formControlName="shippingCity" value="Los Angeles" title="District"
+                                  class="input-text " id="shipping:city">
+                              </div>
+                            </li>
+                            <!-- shipping subdistrict -->
+                            <!-- <li class="field shipping-subdistrict-id">
+                              <label for="shipping:district">Sub District:</label>
+                              <div class="input-box">
+                                <input type="text" name="shipping[subdistrict_name]" id="shipping:subdistrict_name"
+                                  placeholder="Subdistrict" formControlName="shippingSubdistrict" value=""
+                                  title="Subdistrict" class="input-text ">
+                              </div>
+                            </li> -->
+                          
+                          
+                            <li class="no-display"><input type="hidden" name="shipping[save_in_address_book]" value="1">
+                            </li>
+                          </ul>
+                        </li>
+                      </ul>
+                      <div id="shipping-buttons-container">
+                        <span id="shipping-please-wait" class="please-wait" style="display:none;">
+                          <img
+                            src="#"
+                            alt="Loading next step..." title="Loading next step..." class="v-middle"> Loading next
+                          step...
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- shipping info form -->
+                  <div *ngIf="!shippingFormShow && flag" id="checkout_shipping" class="mt-3">
+                    <h3 class="mastercheckout-title1">Shipping Information</h3>
+                    <address class="ml-3">
+                      <span class="name">Name: {{ customer.shipping_name }} </span>
+                      <br>
+                      Email: {{ customer.email }}<br>
+                      Phone: {{ customer.shipping_phone1 }}<br>
+                      Address: {{ customer.shipping_address }}<br>
+                      City: {{ customer.shipping_subdistrict }}<br>
+                      subdistrict: {{ customer.shipping_city }}<br>
+
+                    </address>
+                    <button (click)="updateShipping()" class="btn btn-success ml-3 mb-3">update</button>
+                  </div>
+                  <div *ngIf="shippingAndPayment" id="checkout_shipping" class="mt-3">
+                    <h3 class="mastercheckout-title1">Payment method</h3>
+                    <div class="container p-5">
+                      <div class="row">
+                        <div class="col-md-6">
+                              <h4>Cash on </h4>
+                        </div>
+                        <div class="col-md-6">
+                              <h4>Bkash </h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-block float-left">
+                    <div class="buttons-set billing-buttons-width" id="billing-buttons-container">
+                      <!-- [disabled]="!shippingAndBillingForm.valid" -->
+                      <button [disabled]="clicked" *ngIf="button1Show" type="submit" title="Continue"
+                        class="button btn-continue" 
+                        id="checkout-go-to-step-1"><span><span>Continue</span></span></button>
+                        <button style="margin-left: 20px;" *ngIf="button2Show && loginButtonShow && _cartService.cartItem.length>0 "  (click)="loginFormShow=true;shippingFormShow=false;button2Show=false;" type="submit" title="Continue"
+                        class="button btn-continue btn-login" 
+                        id="checkout-go-to-step-1"><span><span>Login</span></span></button>
+                    </div>
+               
+                    <div *ngIf="button2Show && _cartService.cartItem.length>0" style="margin-bottom: 30px;" class="buttons-set billing-buttons-width" id="billing-buttons-container">
+                      <button  (click)="paymentStep(); clicked = true;" type="button" title="Continue" class="button btn-continue"
+                        id="checkout-go-to-step-2"><span><span>Confirm</span></span></button>
+                    </div>
+         
+                    <div *ngIf="button3Show && _cartService.cartItem.length>0" class="buttons-set billing-buttons-width btn-payment" id="billing-buttons-container">
+                      <button [disabled]="clicked" (click)="paymentStep(); clicked = true;" type="button" title="Continue" class="button btn-continue"
+                        id="checkout-go-to-step-3"><span><span>Continue</span></span></button>
+                    </div>
+                  </div>
+                 <!--  <div *ngIf="billingFormShow" id="checkout_billing" class="mt-3">
+                    <h3 class="mastercheckout-title1">Billing Information</h3>
+                    <div id="co-billing-form" action="">
+                      <ul class="form-list">
+                        <li class="wide list-options">
+                          <div class="list-control">
+                            <div class="option-item">
+                              <input (click)="billingNewFormFalse()" value="is_same_shipping" type="radio"
+                                name="billing_address_id" checked="checked" id="billing-address-select-same"
+                                class="radio address-select" title="Same as shipping address">
+                              <label for="billing-address-select-same">Same as shipping address</label>
+                              <span class="style-background"></span>
+                            </div>
+                            <div class="option-item new-shipping-address-box">
+                              <input type="radio" value="" name="billing_address_id" class="radio address-select"
+                                id="billing-address-select-new" (click)="billingNewFormTrue()">
+                              <label for="billing-address-select-new">Add new billing address</label>
+                              <span class="style-background"></span>
+                            </div>
+                          </div>
+                        </li>
+                       
+                        <li _ngcontent-ets-c129="" id="shipping-new-address-form"><input _ngcontent-ets-c129=""
+                            type="hidden" name="shipping[address_id]" value="" id="shipping:address_id">
+                          <ul _ngcontent-ets-c129="" class="mt-3" *ngIf="billingNewForm">
+                            <li _ngcontent-ets-c129="" class="fields">
+                              <div _ngcontent-ets-c129="" class="customer-name">
+                                <div _ngcontent-ets-c129="" class="field name-lastname"><label _ngcontent-ets-c129=""
+                                    for="shipping:lastname" class="required"><em
+                                      _ngcontent-ets-c129="">*</em>Name</label>
+                                  <div _ngcontent-ets-c129="" class="input-box"><input _ngcontent-ets-c129=""
+                                      type="text" id="shippingname" name="shippingname" formControlName="billingName"
+                                      value="" title="Name" maxlength="255" class="input-text required-entry"></div>
+                                </div>
+                              </div>
+                            </li>
+                            <li _ngcontent-ets-c129="" class="fields"></li>
+                           
+                            <li _ngcontent-ets-c129="" class="field shipping-city"><label _ngcontent-ets-c129=""
+                                for="shipping:city">City:</label>
+                              <div _ngcontent-ets-c129="" class="input-box">
+                                <input _ngcontent-ets-c129="" type="text" name="shipping[city]" placeholder="District"
+                                  value="Los Angeles" formControlName="billingCity" title="District" id="shipping:city"
+                                  class="input-text">
+                              </div>
+                            </li>
+                            
+                            <li _ngcontent-ets-c129="" class="fields"><label _ngcontent-ets-c129=""
+                                for="shipping:telephone" class="required"><em _ngcontent-ets-c129="">*</em>Phone Number
+                                one:
+                              </label>
+                              <div _ngcontent-ets-c129="" class="input-box"><input _ngcontent-ets-c129="" type="text"
+                                  name="shipping[telephone]" formControlName="billingPhone1" value="" title="Telephone"
+                                  id="shipping:telephone" onchange="shipping.setSameAsBilling(false);"
+                                  class="input-text required-entry"></div>
+                            </li>
+                            
+                            <li _ngcontent-ets-c129="" class="fields"><label _ngcontent-ets-c129=""
+                                for="shipping:telephone" class="required">Phone Number
+                                two:
+                              </label>
+                              <div _ngcontent-ets-c129="" class="input-box"><input _ngcontent-ets-c129="" type="text"
+                                  name="shipping[telephone]" formControlName="billingPhone2" value="" title="Telephone"
+                                  id="shipping:telephone" onchange="shipping.setSameAsBilling(false);"
+                                  class="input-text required-entry"></div>
+                            </li>
+                           
+                            <li _ngcontent-ets-c129="" class="wide"><label _ngcontent-ets-c129="" for="shipping:street1"
+                                class="required"><em _ngcontent-ets-c129="">*</em>Address:</label>
+                              <div _ngcontent-ets-c129="" class="input-box">
+                                <input _ngcontent-ets-c129="" type="text" formControlName="billingAddress"
+                                  title="Street Address" name="shipping[street][]" id="shipping:street1" value=""
+                                  onchange="shipping.setSameAsBilling(false);" class="input-text required-entry"></div>
+                            </li>
+                            
+                            <li _ngcontent-ets-c129="" class="wide"><label _ngcontent-ets-c129="" for="shipping:street1"
+                              class="required"><em _ngcontent-ets-c129="">*</em>City:</label>
+                            <div _ngcontent-ets-c129="" class="input-box">
+                              <input _ngcontent-ets-c129="" type="text" formControlName="billingCity"
+                                title="Street Address" name="shipping[street][]" id="shipping:street1" value=""
+                                onchange="shipping.setSameAsBilling(false);" class="input-text required-entry"></div>
+                          </li>
+                  
+                          <li _ngcontent-ets-c129="" class="wide"><label _ngcontent-ets-c129="" for="shipping:street1"
+                            class="required">Sub district:</label>
+                          <div _ngcontent-ets-c129="" class="input-box">
+                            <input _ngcontent-ets-c129="" type="text" formControlName="billingSubdistrict"
+                              title="Street Address" name="shipping[street][]" id="shipping:street1" value=""
+                              onchange="shipping.setSameAsBilling(false);" class="input-text required-entry"></div>
+                        </li>
+
+                          </ul>
+                        </li>
+               
+                        <li id="business" style="display:none">
+                          <div id="billing_company_business">
+                            <div class="label">(If you do not want a tax invoice Please remove the checkbox)</div>
+
+                            <label for="billing:company">Company Name / Full Name</label>
+                            <div class="input-box">
+                              <input type="text" id="billing:company" name="billing[company]" value="" title="Company"
+                                class="input-text required-entry">
+                            </div>
+                          </div>
+                          <div class="input-box list-control">
+                            <div class="branch-quarter-radio" style="width:75%">
+                              <input onclick="useHeadQuarter()" value="" type="radio"
+                                name="billing[company_branch_quarter]" checked="checked" id="billing:company_quarter"
+                                class="radio address-select" title="Head Quarter / Personal">
+                              <label for="billing:company_quarter">Head Quarter / Personal</label>
+                            </div>
+                            <div class="branch-quarter-radio" style="width:25%">
+                              <input onclick="useBranch()" type="radio" value="" name="billing[company_branch_quarter]"
+                                class="radio address-select" id="billing:company_branch">
+                              <label for="billing:company_branch">Branch</label>
+                            </div>
+                          </div>
+                          <div id="billing_head_quarter" style="display: none">
+                            <div class="input-box">
+                              <input type="hidden" id="billing:head_quarter" name="billing[head_quarter]" value=""
+                                title="Head Quarter / Personal">
+                            </div>
+                          </div>
+                          <div id="billing_branch" style="display: none">
+                            <div class="input-box">
+                              <input type="text" id="billing:branch" name="billing[branch]" value="" title="Branch"
+                                class="input-text">
+                            </div>
+                          </div>
+                          <div id="billing_taxvat" style="margin-top:5px;">
+                            <label for="billing:taxvat">Tax Id</label>
+                            <div class="input-box">
+                              <input type="text" id="billing:taxvat" name="billing[taxvat]" value=""
+                                title="Tax/Vat Number"
+                                class="input-text validate-length-tax maximum-length-13 minimum-length-13 validate-digits required-entry">
+                            </div>
+                          </div>
+                        </li>
+                        <div style="display:none">
+                        </div>
+                      </ul>
+                    </div>
+                  </div>
+               
+                  <div *ngIf="!billingFormShow && flag" id="checkout_billing" class="mt-3">
+                    <h3 class="mastercheckout-title1">Billing Information</h3>
+                    <address class="ml-3">
+                      <span class="name">Name: {{ customer.billing_name }} </span>
+                      <br>
+                     Phone1: {{ customer.billing_phone1 }}<br>
+                     Phoen2: {{ customer.billing_phone2 }}<br>
+                     Address: {{ customer.billing_address }}<br>
+                     City: {{ customer.billing_city }} <br>
+                     Subdistrict: {{ customer.billing_subdistrict }} <br>
+                    </address>
+                    <button (click)="updateBilling()" class="btn btn-success ml-3 mb-3">update</button>
+                  </div> -->
+                </form>
+              </div>
+            </div>
+          </div>
+          <div id="opc-payment" class="section allow">
+            <div id="checkout-step-payment" class="step a-item" style="display:none">
+              <div class="main_checkout">
+                <div id="checkout_shipping_method">
+                  <div class="mastercheckout-div-item mastercheckout_shipping_method">
+                    <h3 class="mastercheckout-title1">shipment method</h3>
+                    <div class="mastercheckout-div-item-content">
+
+                      <form id="co-shipping-method-form" action="">
+                        <div id="checkout-shipping-method-load">
+                          <p>Sorry, no quotes are available for this order at this time.</p>
+                        </div>
+
+                        <div id="onepage-checkout-shipping-method-additional-load">
+
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+
+
+                </div>
+                <div id="checkout_step2footer">
+
+                  <div class="buttons-set" id="shipping-method-buttons-container">
+                    <button type="button" title="Continue" class="button btn-continue submit-step-5"
+                      onclick="to_step_3()"><span><span>Continue</span></span></button>
+                  </div>
+                  <div class="please-wait" id="shipping-method-please-wait" style="display:none;">
+                    <div id="amprogress">
+                      <div id="amimg_container">
+                        <img class="img-step-loading"
+                          src="#"
+                          alt="Loading next step..." title="Loading next step...">
+                        <p class="loading-txt">Loading next step...</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="opc-review" class="section allow">
+            <div id="checkout-step-review" class="step a-item" style="display:none">
+              <div class="main_checkout">
+                <div id="checkout_review">
+                  <div class="order-review" id="checkout-review-load">
+                   
+                  </div>
+                </div>
+                <div id="checkout_payment">
+                  <div class="mastercheckout-div-item mastercheckout_payment_information">
+                    <h3 class="mastercheckout-title1">Payment method</h3>
+                    <div class="mastercheckout-div-item-content">
+
+
+
+                      <form action="" id="co-payment-form">
+                        <ul class="sp-methods" id="checkout-payment-method-load">
+                          <li class="method-item mastercheckout_steps">
+                            <div class="method-title">
+                              <input id="p_method_TWOCTWOPIB" value="TWOCTWOPIB" type="radio" name="payment[method]"
+                                title="Internet Banking / Counter Payment" onclick="payment.switchMethod('TWOCTWOPIB')"
+                                class="radio" autocomplete="off">
+                              <label for="p_method_TWOCTWOPIB">Internet Banking / Counter Payment </label>
+                              <span class="background-method"></span>
+                            </div>
+                            <div class="method-content">
+
+                              <ul id="payment_form_TWOCTWOPIB" class="one_two_three">
+                                <li>
+                                  &nbsp; <br><span class="infoimage">
+                                    <div class="box-iconpayment"> <img
+                                        src="#">
+                                      <br>
+                                      <p>You will be redirected to 123 Payment Gateway when you place an order.</p>
+                                    </div>
+                                  </span>
+                                  <ul class="payhome">
+                                    <li><b>Channel Payment</b> : Counter Bank / ATM </li>
+                                    <li>Payment via Direct Debit / Web Payment / Internet Banking </li>
+                                  </ul>
+                                </li>
+                              </ul>
+
+                              <style type="text/css">
+                                .logo_payment {
+                                  margin-left: 20px;
+                                }
+
+                              </style>
+                            </div>
+                          </li>
+                          <li class="method-item mastercheckout_steps">
+                            <div class="method-title">
+                              <input id="p_method_TWOCTWOPCC" value="TWOCTWOPCC" type="radio" name="payment[method]"
+                                title="Credit Card" onclick="payment.switchMethod('TWOCTWOPCC')" class="radio"
+                                autocomplete="off">
+                              <label for="p_method_TWOCTWOPCC">Credit Card </label>
+                              <span class="background-method"></span>
+                            </div>
+                            <div class="method-content">
+
+                              <ul id="payment_form_TWOCTWOPCC" style="">
+                                <li>
+                                  &nbsp; <br><span class="infoimage">
+                                    <div class="box-iconpayment"> <img
+                                        src="#">
+                                      <br>
+                                      <p><br>You will be redirected to 2C2P
+                                        Payment Gateway when you place an order.</p>
+                                    </div>
+                                  </span> </li>
+                              </ul>
+                              <style type="text/css">
+                                .logo_payment {
+                                  margin-left: 20px;
+                                  margin-top: 12px;
+                                }
+
+                              </style>
+                            </div>
+                          </li>
+                        </ul>
+                      </form>
+                    </div>
+                  </div>
+                  <div style="width: 300px; float: left;"><a href="#"
+                      target="_blank"><img
+                        src="#" alt=""></a>
+                  </div>
+                  <div class="buttons-set" id="payment-buttons-container">
+                    <button id="paymentBtn" type="button" title="Continue"
+                      class="button btn-continue submit-step-6 btn-payment-submit" onclick="payment.save(this)"><img
+                        class="loading-img"
+                        src="#"
+                        width="18"><span class="btn-txt"><span>Continue</span></span></button>
+                  </div>
+                  <div class="please-wait" id="payment-please-wait" style="display:none;">
+                    <div id="amprogress">
+                      <div id="amimg_container">
+                        <img class="img-step-loading"
+                          src="#"
+                          alt="Loading next step..." title="Loading next step...">
+                        <p class="loading-txt">Loading next step...</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-right sidebar">
+      <!-- button 1 Address
+      <div *ngIf="button1Show" style="width: 100%; margin: 8px 0px; border: 0; padding: 0; background-color: none;"
+        class="buttons-set billing-buttons-width" id="billing-buttons-container">
+        <button type="button" title="Continue" class="button btn-continue button-right btn-block p-2"
+          id="checkout-go-to-step-2" style="font-size: 18px; line-height: 24px; margin: 0;"><span
+            (click)="addressStep()" class="continueButton"><span>Continue</span></span></button>
+      </div>
+     
+      <div *ngIf="button2Show" style="width: 100%; margin: 8px 0px; border: 0; padding: 0; background-color: none;"
+        class="buttons-set" id="shipping-method-buttons-container">
+        <button type="button" style="font-size: 18px; line-height: 24px; margin: 0;" title="Continue"
+          class="button btn-continue button-right submit-step-5 btn-block p-2" (click)="shippingStep()"
+          id="checkout-go-to-step-3"><span><span>Continue</span></span></button>
+      </div>
+ 
+      <div *ngIf="button3Show" style="width: 100%; margin: 8px 0px; border: 0; padding: 0; background-color: none;"
+        class="buttons-set payment-button-set" id="payment-buttons-container">
+        <button id="checkout-pay" type="button" title="Continue" (click)="paymentStep()"
+          class="button btn-continue button-right submit-step-6 btn-payment-confirm btn-block p-2"
+          style="font-size: 18px; line-height: 24px; margin: 0;"><img class="loading-img"
+            src="#"
+            width="18"><span class="btn-txt"><span>Continue</span></span></button>
+      </div>
+      -->
+      <div style="background-color: #fff;" *ngIf = "_cartService.cartItem.length>0">
+
+
+        <div class="cart-info">
+          <div class="title-style" style="padding: 16px 10px;">
+            <span style="text-transform: uppercase; color: #252525; font-size: 14px; font-weight: bold;">order
+              summary</span>
+            <a class="a-edit float-right hide" href="#S" title="Edit">Edit</a>
+          </div>
+          <div class="cart-info-content">
+            <label>
+              You have <span>{{_cartService.cartLength}} item(s) in your cart</span>
+            </label>
+            <input name="form_key" type="hidden" value="5jGkZLqellnrwWim">
+            <table id="shopping-cart-table" class="cart-table data-table table-style1"
+              style="background: #fff !important; margin-top: 20px;">
+              <colgroup>
+                <col width="1">
+                <col width="1" style="background-color: #fff;">
+                <col width="1">
+              </colgroup>
+              <thead>
+                <tr class="first last">
+                  <th><span class="nobr">Product</span></th>
+                  <th class="a-center">
+                    Qty </th>
+                  <th class="a-center cart-price-head">
+                    <span class="nobr">Price</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="first odd" *ngFor="let item of _cartService.cartItem;let index=index">
+
+                  <td class="product-cart-info">
+                    <h2 class="product-name">
+                      <a>{{ item.name }}</a>
+                    </h2>
+                  </td>
+                  <td class="product-cart-actions" data-rwd-label="Qty">
+                    <span>{{ item.quantity }}</span>
+                  </td>
+
+                  <!-- inclusive price starts here -->
+                  <td class="product-cart-price last" data-rwd-label="Price" data-rwd-tax-label="Incl. Tax">
+                    <span class="cart-price">
+
+                      <span class="price">{{((item.discount_type==='flat'?
+                        (item.price-item.discount) :
+                        item.price-(item.price*(item.discount/100)))*item.quantity).toFixed([2])}} TK</span>
+                    </span>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+            <div class="cart-totals-wrapper">
+              <div class="cart-totals" style="background-color: #fff;">
+                <table id="shopping-cart-totals-table">
+                  <colgroup>
+                    <col>
+                    <col width="1">
+                  </colgroup>
+                  <tfoot>
+                    <tr>
+                      <td style="" class="a-right" colspan="1">
+                        <strong>Grand Total</strong>
+                      </td>
+                      <td style="" class="a-right">
+                        <strong><span class="price">{{(( _cartService.gTotal) + 100).toFixed([2]) }} TK</span></strong>
+                      </td>
+                    </tr>
+                  </tfoot>
+                  <tbody style="background-color: #fff;">
+
+                    <tr>
+                      <td  class="a-right" colspan="1">Total Price</td>
+                      <td  class="a-right">
+                        <span class="price">{{ (_cartService.gTotal+_cartService.Total_discount).toFixed([2]) }} TK</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td  class="a-right" colspan="1">Total Discount</td>
+                      <td  class="a-right">
+                        <span class="price">{{ _cartService.Total_discount.toFixed([2]) }} TK</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="" class="a-right" colspan="1">
+                        Subtotal </td>
+                      <td class="a-right">
+                        <span class="price"> {{ _cartService.gTotal.toFixed([2])}} TK</span> </td>
+                    </tr>
+                    <tr>
+                      <td style="" class="a-right" colspan="1">
+                        Shipping fee </td>
+                      <td class="a-right">
+                        <span class="price"> 100 TK</span> </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div id="checkout-progress-wrapper">
+        <div id="shipping-progress-opcheckout">
+
+        </div>
+        <div id="billing-progress-opcheckout">
+        </div>
+
+        <div id="shipping_method-progress-opcheckout">
+
+        </div>
+
+        <div id="payment-progress-opcheckout">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

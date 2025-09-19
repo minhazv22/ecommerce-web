@@ -1,0 +1,184 @@
+
+<ng-sidebar-container>
+  <ng-sidebar [opened]="_commonService.toggleSide">
+    <div  id="mmenu-left">
+      <div>
+        <div id="mCSB_2" class="mCustomScrollBox mCS-light mCSB_vertical mCSB_inside" tabindex="0">
+          <div id="mCSB_2_container" class="mCSB_container mCS_y_hidden mCS_no_scrollbar_y"
+            style="position:relative; top:0; left:0;" dir="ltr">
+            <div id="sample" class="language-desktop box-desktop">
+              <a href="/?___store=asia_books_th&amp;___from_store=asia_books_en"
+                title="Thai AB">
+                <img src="/skin/frontend/asiabooks2017/default/images/flag/asia_books_th.png"
+                  alt="asia_books_th" class="mCS_img_loaded">
+                <span>
+                  TH </span>
+              </a>
+            </div>
+            <div class="language-mobile box-mobile">
+              <span id="close-mmenu" (click)="_commonService.toggleSidebar()">Back</span>
+              <ul>
+                <li class="active">
+                  <a 
+                    title="English AB">
+                    <span>
+                      English </span>
+                  </a>
+                </li>            
+              </ul>
+            </div>
+
+            <div class="account-menu box-mobile">
+              <a class="button button-account" title="Log In / Sign Up" (click)="_commonService.toggleSidebar()"
+              routerLink="login"><span>Log In / Sign Up</span></a>
+              <label class="label-menu">All Category</label>
+            </div>
+            <nav class="nav">
+              <ol class="nav-primary">
+                <li class="level0 nav-1 first active parent"><a style="cursor: pointer;"  routerLink="/english-book" (click)="_commonService.toggleSidebar()"
+                    class="level0 has-children"><span ><img src="../../../assets/images/font-awsome/book-open-solid.svg" alt=""></span>English Books</a>
+                  <div [ngClass]="{'menu-content': true,'categoryitems':menuitems}" >
+                    <div class="sub-category">
+                      <div class="title-style6">Category</div>
+                      <ul class="level0">
+                        <li class="subcat"  >
+                          <ul class="level1" style="height:300px;overflow: scroll;margin-left: 36px;" >
+                            <li *ngFor="let category of categories" class="level1 nav-1-1 first parent"><a
+                              (click)="_commonService.toggleSidebar()" [routerLink]="['/english-book/'+category.slug]"
+                                class="level1 has-children">{{category.name}}</a></li>
+                          </ul>
+                        </li>       
+                      </ul>
+                    </div>
+                    <div class="menu-highlights">
+                      <div class="title-style6">Highlights</div>
+                      <ul class="highlights-banners">
+                        <li><a title="banner" href="/promotions/paperblanks.html"><img
+                              src=""
+                              alt="" class="mCS_img_loaded"></a></li>
+                        <li><a title="banner"
+                            href="/foreign-books/dictionaries-languages/test-preparation.html/"><img
+                              src="/media/wysiwyg/Asiabooks2017Homebanner/Test-PREP232x130.jpg"
+                              alt="" class="mCS_img_loaded"></a></li>
+                        <li><a title="banner" href="/promotions/origin-2017.html"><img
+                              src="/media/wysiwyg/Asiabooks2017Homebanner/DANbrown232x130.jpg"
+                              alt="" class="mCS_img_loaded"></a></li>
+                      </ul>
+                    </div>
+                    <div class="menu-favourite">
+                      <div class="title-style6">Your favourite</div>
+                      <ul>
+                        <li><a title="Top Chart " href="/home-top-chart.html/">Top Chart</a>
+                        </li>
+                        <li><a title="New this Week " href="/new-releases.html/">New this
+                            Week</a></li>
+                        <li><a title="Asia Books Bestsellers" href="/bestseller.html/">Asia
+                            Books Bestsellers</a></li>
+                        <li><a title="Book Awards" href="/award/">Book Awards</a></li>
+                        <li><a title="Page to Screen" href="/page-to-screen.html/">Page to
+                            Screen</a></li>
+                        <li><a title="Authors Introduced " href="/author/">Authors
+                            Introduced</a></li>
+                      </ul>
+                    </div>
+                  </div><span  [ngClass]="{'arrow': true,'arrow2':arrowchange,'mobile':true}" (click)="menuitems_change()" ></span>
+                </li>
+                <li class="level0 nav-1 first active parent"><a style="cursor: pointer;"  [routerLink]="['bangla-books']" (click)="_commonService.toggleSidebar()"
+                  class="level0 has-children"><span ><img src="../../../assets/images/font-awsome/book-solid.svg" alt=""></span>Bangla Books</a>
+                </li>
+                <li class="level0 nav-1 first active parent"><a style="cursor: pointer;"  [routerLink]="['new-arrivals']" (click)="_commonService.toggleSidebar()"
+                  class="level0 has-children"><span ><img src="../../../assets/images/font-awsome/book-reader-solid.svg" alt=""></span>New Arrivals</a>
+                </li>
+                <li class="level0 nav-1 first active parent"><a style="cursor: pointer;"  routerLink="new-release" (click)="_commonService.toggleSidebar()"
+                  class="level0 has-children"><span ><img src="../../../assets/images/font-awsome/stroopwafel-solid.svg" alt=""></span>new Releases</a>
+                </li>
+                <li class="level0 nav-1 first active parent"><a style="cursor: pointer;"  routerLink="best-sellings" (click)="_commonService.toggleSidebar()"
+                  class="level0 has-children"><span ><img src="../../../assets/images/font-awsome/journal-whills-solid.svg" alt=""></span>Best Sellings</a>
+                </li>
+                <li class="level0 nav-1 first active parent"><a style="cursor: pointer;"  [routerLink]="['super-deal']" (click)="_commonService.toggleSidebar()"
+                  class="level0 has-children"><span ><img src="../../../assets/images/font-awsome/chess-solid.svg" alt=""></span>Super Deal</a>
+                </li>
+                <li class="level0 nav-1 first active parent"><a style="cursor: pointer;"  [routerLink]="['own-publication']" (click)="_commonService.toggleSidebar()"
+                  class="level0 has-children"><span ><img src="../../../assets/images/font-awsome/bookmark-solid.svg" alt=""></span>Own Publication</a>
+                </li>
+                <li class="level0 nav-1 first active parent"><a style="cursor: pointer;"  routerLink="coming-soon" (click)="_commonService.toggleSidebar()"
+                  class="level0 has-children"><span ><img src="../../../assets/images/font-awsome/eye-solid.svg" alt=""></span>Up Coming Books</a>
+                </li>
+                <li class="level0 nav-1 first active parent"><a style="cursor: pointer;"  routerLink="stationery"  (click)="_commonService.toggleSidebar()"
+                  class="level0 has-children"><span ><img src="../../../assets/images/font-awsome/store-alt-solid.svg" alt=""></span>Stationery</a>
+                </li>
+                <li class="level0 nav-1 first active parent"><a style="cursor: pointer;"  routerLink="blog"  (click)="_commonService.toggleSidebar()"
+                  class="level0 has-children"><span ><img src="../../../assets/images/font-awsome/blog-solid.svg" alt=""></span>blog</a>
+                </li>
+               
+
+
+              </ol>
+            </nav>
+            <!-- Promotions -->
+
+            <div class="box-top-links">
+              <label class="label-menu box-mobile">Menu</label>
+              <ul class="top-links">
+                <li class="first cs">
+                  <a class="phone " id="disnone" title="call us" href="tel:01981999981"><span ><img style="  height: 12px; margin-right: 31px; margin-bottom:-16px; margin-left: -30px;" src="../../../assets/images/font-awsome/phone-solid.svg" alt=""></span>Customer Service:&nbsp; 01981999981</a>
+                </li>
+                <li class="tracking-order"><a title="Tracking order"
+                    routerLink="track-order" (click)="_commonService.toggleSidebar()">Tracking order</a></li>
+                <li class="account box-desktop">
+                  <a title="Sign In" href="/customer/account/login/">Sign In</a>
+                </li>
+                <li class="home box-mobile">
+                  <a title="Homepage"  routerLink="/" (click)="_commonService.toggleSidebar()"><span ><img style="  height: 12px; margin-right: 31px; margin-bottom:-16px; margin-left: -30px;" src="../../../assets/images/font-awsome/home-solid.svg" alt=""></span>Homepage</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div id="mCSB_2_scrollbar_vertical"
+            class="mCSB_scrollTools mCSB_2_scrollbar mCS-light mCSB_scrollTools_vertical" style="display: none;">
+            <div class="mCSB_draggerContainer">
+              <div id="mCSB_2_dragger_vertical" class="mCSB_dragger"
+                style="position: absolute; min-height: 30px; height: 0px; top: 0px; display: block; max-height: 802px;"
+                oncontextmenu="return false;">
+                <div class="mCSB_dragger_bar" style="line-height: 30px;"></div>
+              </div>
+              <div class="mCSB_draggerRail"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-sidebar>
+  <div   [ngClass]="{'overlay':_commonService.toggleSide}" (click)="_commonService.toggleSidebar()" ng-sidebar-content></div>
+
+
+  <div id="top"  class="wrapper" [ngClass]="{'ng-sidebar__content':_commonService.toggleSide}" ng-sidebar-content  >
+    <noscript>
+      <div class="global-site-notice noscript">
+        <div class="notice-inner">
+
+        </div>
+      </div>
+    </noscript>
+    <div class="page">
+      <div class="mmenu-left mobile" id="mmenu-left"></div>
+      <div class="sticky-right box-desktop">
+        <ul class="center">
+          <li class="cart"><a class="skip-sidebar-cart toggle-minicart" title="Shopping bag" (click)="_commonService.toggleCart = true"
+              href="javascript:void(0)"><i class="las la-bell"></i><span
+                class="count">{{cartService.cartLength}}</span></a></li>
+          <li class="account"><a title="My account" routerLink="customer/account">My account</a></li>
+          <li class="wishlist"><a title="My wishlist" routerLink="customer/account/wishlist">My wishlist</a></li>
+        </ul>
+        <ul class="bottom">
+          <li class="to-top"><a class="scroll-top" title="Top" style="cursor: pointer; font-size: 14px;" (click)="_commonService.scrollTop('top')">Top</a></li>
+          <li class="chat"><a title="Chat" href="#">Chat</a></li>
+        </ul>
+      </div>
+      <web-top-bar></web-top-bar>
+      <web-header></web-header>
+      <router-outlet></router-outlet>
+      <web-footer></web-footer>
+    </div>
+  </div>
+</ng-sidebar-container>

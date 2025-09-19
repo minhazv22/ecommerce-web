@@ -1,0 +1,107 @@
+<div class="main-container col1-layout col1-layout1">
+   <div class="main">
+      <div class="col-main">
+         <div class="top-header">
+            <a class="back_shopping" routerLink="/" title="Back to Shopping">« Back to Shopping</a>
+         </div>
+         <div class="page-login">
+            <div class="box-header">
+               <a class="a-back" id="backLink" title="Back" href="">Back</a>
+               <a routerLink="" style="cursor: pointer;">
+                  <img src="../../../assets/images/Books&Read-1.svg" height="66" width="220" class="large" />
+               </a>
+            </div>
+            <div *ngIf="isShow">
+               <h3 class="text-center"> Log in </h3>
+               <p class="text-center">Put your Email Address and Password  to Log in</p>
+            <hr>
+            <div class="tab-container">
+               <div class="content-tab" id="login-tab">
+                  <div class="account-login">
+                     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                        <div class="amform-block-social">
+                        </div>
+                        <div class="fieldset">
+                           <ul class="form-list">
+                              <li>
+                                 <label for="email" class="required"><em>*</em>Email Address:</label>
+                                 <div class="input-box">
+                                    <input type="email" formControlName="email" id="email"
+                                       class="input-text required-entry validate-email" title="Email Address" />
+                                 </div>
+                              </li>
+                              <li>
+                                 <label for="pass" class="has-link required">
+                                    <em>*</em>Password:
+                                    <a (click)="isShow=false" title="Forgot Password?">Forgot Password?</a>
+                                 </label>
+                                 <div class="input-box">
+                                    <input type="password" formControlName="password"
+                                       class="input-text required-entry validate-password" id="pass" title="Password" />
+                                 </div>
+                              </li>
+                           </ul>
+                           <div class="buttons-set">
+                              <button type="submit" class="button" title="Login" name="send" id="send2">
+                                 <span><span>Login</span></span>
+                              </button>
+                           </div>
+                        </div>
+                     </form>
+                     <div class="social-login">
+                        <button (click)="signInWithFacebook()" class="facebook"> <i class="fa fa-facebook"> </i> &nbsp; facebook</button><br>
+                        <button (click)="signInWithGoogle()" class="google"><i class="fa fa-google-plus"></i> &nbsp; google</button> <br>
+                     </div>
+                  </div>
+                 
+                  <div class="bottom-content">
+                     Don't have an account?
+                     <a id="link-to-signup" routerLink="/sign-up/registration" title="Sign up now">Sign up now ›</a>
+                  </div>
+               </div>
+            </div>
+            </div>
+            <div *ngIf="!isShow">
+               <h3 class="text-center"> Log in </h3>
+            <hr>
+            <div class="tab-container">
+               <div class="content-tab" id="login-tab">
+                  <div class="account-login">
+                     <form [formGroup]="resetForm" (ngSubmit)="resetPassword()">
+                        <div class="amform-block-social">
+                        </div>
+                        <div class="fieldset">
+                           <ul class="form-list">
+                              <li>
+                                 <label for="email" class="required"><em>*</em>Email Address:</label>
+                                 <div class="input-box">
+                                    <input type="email" formControlName="email" id="email"
+                                       class="input-text required-entry validate-email" title="Email Address" />
+                                 </div>
+                              </li>
+                              <li>
+                                 <label for="pass" class="has-link required">
+                                    <a (click)="isShow=true" title="go to login?">Go to Login?</a>
+                                 </label>
+                              </li>
+                           </ul>
+                           <div class="buttons-set">
+                              <button type="submit" class="button" title="Login" name="send" id="send2">
+                                 <span><span>submit</span></span>
+                              </button>
+                           </div>
+                        </div>
+                     </form>
+                    
+                  </div>
+               </div>
+            </div>
+            </div>
+            <div class="footer-custom box-mobile2">
+               <a class="back_shopping-style2" href="" title="Back to Shopping">‹ Back to Shopping</a>
+               <a class="back_shopping-style2" href="">‹ Back to Log in</a>
+            </div>
+         </div>
+      </div>
+   </div>
+   

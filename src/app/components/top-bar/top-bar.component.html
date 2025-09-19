@@ -1,0 +1,56 @@
+<div class="header-language-background box-desktop">
+    <div class="container">
+       <div class="store-language-container">
+          <div class="form-language" id="store-language">
+             <div id="sample" class="language-desktop box-desktop">
+                <a href="#" title="bang">
+                <img src="../../../assets/images/Flag-Bangladesh.jpg" alt="bd-flag">
+                <span>
+                BD                             </span>
+                </a>
+             </div>
+             <div class="language-mobile box-mobile">
+                <span id="close-mmenu">Back</span>
+                <ul>
+                   <li class="active">
+                      <a href="#" title="English AB">
+                      <span>
+                      English                              </span>
+                      </a>
+                   </li>
+                   <li>
+                      <a href="" title="bangl">
+                      <span>
+                      Bang                             </span>
+                      </a>
+                   </li>
+                </ul>
+             </div>
+          </div>
+       </div>
+       <div id="top-links-right">
+          <div class="box-top-links">
+             <label class="label-menu box-mobile">Menu</label>
+             <ul class="top-links">
+                <li class="first text-danger">
+                 <b>Live Items: {{_configService.liveItems|number}}</b> 
+                </li>
+                <li class="first cs">
+                   <a class="phone" title="call us" href="tel:027159000 #2">Customer Service:&nbsp; 01981999981</a>
+                </li>
+                <li class="first"><a title="Stores and Event" routerLink="blog">Blog</a></li>
+                <li class="tracking-order"><a title="Tracking order" routerLink="/track-order">Tracking order</a></li>
+                <li class="account box-desktop">
+                   <span *ngIf="_configService.user!=null; else login"> <a title="Sign In" routerLink='customer/account'>My Account</a>  </span>
+                   <ng-template #login> 
+                      <a title="Sign In" routerLink='login'>Sign In</a>
+                     </ng-template>
+                </li>
+                <li class="home box-mobile">
+                   <a title="Homepage" href="">Homepage</a>
+                </li>
+             </ul>
+          </div>
+       </div>
+    </div>
+ </div>

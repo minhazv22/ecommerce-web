@@ -1,0 +1,237 @@
+<div class="page">
+  <div class="main-container col1-layout">
+    <div class="main">
+      <div class="breadcrumbs">
+        <ul>
+          <li class="Home">
+            <a href="/" title="Home">Home</a>
+            <span>/ </span>
+          </li>
+          <li class="Cart">
+            <strong>Cart</strong>
+          </li>
+        </ul>
+      </div>
+      <div class="col-main">
+        <div class="empty-page" *ngIf="_cartService.cartLength==0">
+          <div class="page-head-alt">
+            <h2>Shopping Bag is Empty</h2>
+            <h3>You have no items in your shopping Bag.</h3>
+          </div>
+          <a class="button" routerLink="/">Continue Shopping</a>
+        </div>
+        <div class="cart display-single-price" *ngIf="_cartService.cartLength>0">
+          <div class="my-cart">
+            <div class="page-title title-buttons">
+              <h1>Your Cart <span>({{_cartService.cartLength}} {{_cartService.cartLength>1?'items':'item'}})</span></h1>
+            </div>
+            <form action="https:///checkout/cart/updatePost/" method="post">
+              <input name="form_key" type="hidden" value="2ITPWJNKCG3okTPi" />
+              <table id="shopping-cart-table" class="
+                 cart-table
+                 data-table
+                 table-style1 table-style1-1 table-mobile-style1
+               ">
+                <colgroup>
+                  <col />
+                  <col width="1" />
+                  <col width="1" />
+                  <col width="1" />
+                </colgroup>
+                <thead>
+                  <tr class="first last">
+                    <th rowspan="1"><span class="nobr">Items</span></th>
+
+                    <th rowspan="1" class="a-center">Quantity</th>
+
+                    <th class="a-center cart-total-head" colspan="1">
+
+                      Subtotal
+                    </th>
+
+                    <th class="a-center" rowspan="1">&nbsp;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="first last odd" *ngFor="let item of _cartService.cartItem;let index=index">
+                    <td>
+                      <div class="product-image">
+                        <a [routerLink]="['/'+item.slug+'/'+item.isbn_number+'/details']" title="{{item.name}}" class="product-image">
+                          <img src="{{item.image}}" alt="WAR ON PEACE: THE DECLINE OF AMERICAN INFLUENCE" />
+                        </a>
+                      </div>
+                      <div class="product-info">
+                        <h2 class="product-name">
+                          <a [routerLink]="['/'+item.slug+'/'+item.isbn_number+'/details']">{{item.name}}</a>
+                        </h2>
+                        <div class="product-author">{{item.author}}</div>
+                        <div class="sku">
+                          <span class="label">ISBN :</span> {{item.isbn_number}}
+                        </div>
+
+                        <div class="price">
+                          <!-- inclusive price starts here -->
+                          <div class="product-cart-price" data-rwd-label="Price" data-rwd-tax-label="Incl. Tax">
+                            <span class="cart-price">
+                              <div class="price-box">
+                                <p class="special-price">
+                                  <span class="price">
+                                    {{( item.discount_type==='flat'? (item.price-item.discount) : item.price-(item.price*(item.discount/100))).toFixed(2)}} TK
+                                  </span>
+                                </p>
+                                <p class="old-price">
+                                  <span class="price">{{ item.price }}</span>
+                                </p>
+                              </div>
+                            </span>
+                          </div>
+                        </div>
+                        <div class="delivery">
+                          <span>2-3 Business days</span>
+                        </div>
+                      </div>
+                    </td>
+
+                    <td class="product-cart-actions" data-rwd-label="Qty">
+                      <div class="qty-custom style2">
+                        <input type="button" (click)="IncDecQty(index,'dec')" value="-" class="update_qty btn_minus" />
+                        <input  type="number"  (change)="onChangeEvent(index,$event)" class="qty cart-item-quantity input-text" [value]="item.quantity" maxlength="12" />
+                        <input data-item-id="1126487" type="button" (click)="IncDecQty(index,'inc')" value="+" class="update_qty btn_plus" />
+                      </div>
+                      <button id="apply_cart1126487" data-item-id="1126487" class="button btn-update" title="Update"
+                        type="submit" name="update_cart_action" value="update_qty">
+                        Update
+                      </button>
+                    </td>
+
+                    <!--Sub total starts here -->
+                    <td class="product-cart-total a-center" data-rwd-label="Subtotal">
+                      <span class="cart-price">
+                        <span class="price"> {{((item.discount_type==='flat'?
+                          (item.price-item.discount) :
+                          item.price-(item.price*(item.discount/100)))*item.quantity).toFixed([2])}}</span>
+                      </span>
+                    </td>
+                    <td class="a-center product-cart-remove last">
+                      <a (click)="removeItem(index)" title="Remove Item" class="btn-remove-style1 cursor-pointer">Remove
+                        Item</a>
+                      <div class="discount-code"></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </form>
+
+            <span class="clearfix"></span>
+            <span class="clearfix"></span>
+          </div>
+          <div class="cart-right">
+            <div class="cart-forms">
+              <div class="discount-codes box discount hide" id="rewardFormArea">
+                <h2>Reward points</h2>
+                <div class="rewards_point_cart">
+                  This shopping cart is worth
+                  <span class="green">13</span> loyalty point(s).
+                </div>
+                
+                <div id="content-details-rewardpoints" style="display:none;">
+                  <div class="item-details-rewardpoints" id="item-details-rewardpoints">
+                    <div class="innner-item-points">
+                      + <span class="inline-point-items">13</span> points: WAR ON
+                      PEACE: THE DECLINE OF AMERICAN INFLUENCE
+                    </div>
+                  </div>
+                </div>
+                <div class="login-area-reward-form">
+                  Please
+                  <a href="" title="">Log In</a>
+                  in order to redeem points.
+                </div>
+              </div>
+
+             
+
+              <div class="discount hide">
+                <h2>Discount Codes</h2>
+
+                <form id="discount-coupon-form" action="" method="post">
+                  <input type="hidden" name="remove" id="remove-coupone" value="0" />
+                  <div class="discount-form">
+                    <input class="input-text" id="coupon_code" name="coupon_code" value=""
+                      placeholder="Enter your coupon code" onfocus="this.placeholder = ''"
+                      onblur="this.placeholder = 'Enter your coupon code'" />
+
+                    <button type="button" title="Apply" class="button" onclick="discountForm.submit(false)"
+                      value="Apply">
+                      <span><span>Apply</span></span>
+                    </button>
+                  </div>
+                </form>
+
+
+              </div>
+            </div>
+            <div class="cart-totals-wrapper">
+              <div class="cart-totals">
+                <table id="shopping-cart-totals-table">
+                  <colgroup>
+                    <col />
+                    <col width="1" />
+                  </colgroup>
+                  <tfoot>
+                    <tr>
+                      <td  class="a-right" colspan="1">
+                        <strong>Grand Total</strong>
+                      </td>
+                      <td  class="a-right">
+                        <strong><span class="price">{{(( _cartService.gTotal) + 100).toFixed([2]) }} TK</span></strong>
+                      </td>
+                    </tr>
+                  </tfoot>
+                  <tbody>
+                    <tr>
+                      <td  class="a-right" colspan="1">Total Price</td>
+                      <td  class="a-right">
+                        <span class="price">{{ (_cartService.gTotal+_cartService.Total_discount).toFixed([2]) }} TK</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td  class="a-right" colspan="1">Total Discount</td>
+                      <td  class="a-right">
+                        <span class="price">{{ _cartService.Total_discount.toFixed([2]) }} TK</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td  class="a-right" colspan="1">Subtotal</td>
+                      <td  class="a-right">
+                        <span class="price">{{ _cartService.gTotal.toFixed([2]) }} TK</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td  class="a-right" colspan="1">Shipping fee</td>
+                      <td  class="a-right">
+                        <span class="price">100 TK</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <ul class="checkout-types bottom">
+                  <li class="method-checkout-cart-methods-onepage-bottom">
+                    <a id="btnCheckout" type="button" title="Check out" class="button btn-proceed-checkout btn-checkout"
+                      routerLink="/mastercheckout">
+                      <span class="btn-txt"><span>Order Now</span></span>
+                    </a>
+
+                   
+                  </li>
+                </ul>
+                <button type="button" routerLink="/" title="Continue" class="button btn-continue button-right"
+                  id="checkout-go-to-step-2"><span><span>Continue shopping</span></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

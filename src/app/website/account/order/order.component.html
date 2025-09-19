@@ -1,0 +1,376 @@
+<div  *ngIf="res_order == null" class="my-account">
+  <div class="page-title-mobile box-mobile">
+    <a class="a-back" title="Account Menu" href="">
+      Account Menu </a>
+  </div>
+  <div class="page-title title-icon orders">
+    <h1>My Order</h1>
+    <!-- responsive order page start -->
+    <ul class="my-orders-list-mobile box-mobile">
+      <li *ngFor="let order of order">
+        <div class="date">
+          <a title="View order" style="cursor: pointer;" (click)="res_order=order" >
+            {{ order.created_at | date}} </a>
+        </div>
+        <dl>
+          <dt class="mobile-order">order no.</dt>
+          <dd class="mobile-order">{{order.order_no}}</dd>
+          <dt class="mobile-order">Qty</dt>
+          <dd class="mobile-order">{{order.total_quantity}} item(s)</dd>
+          <dt class="mobile-order">Subtotal</dt>
+          <dd class="mobile-order"><span class="price">{{order.total_price.toFixed(2)}}</span></dd>
+          <dt class="mobile-order">payment</dt>
+          <dd class="payment mobile-order">
+            <p class="mobile-order">{{order.payment_gateway}}</p>
+          </dd>
+          <dt>Status</dt>
+          <dd class="status-order">
+            <div>
+              <span
+                [ngClass]="{'pending1':order_status[order.order_status-1].name == order_status[0].name ,'pending2':order_status[order.order_status-1].name == order_status[1].name ,'pending3':order_status[order.order_status-1].name == order_status[2].name ,'pending4':order_status[order.order_status-1].name == order_status[3].name,'pending5':order_status[order.order_status-1].name == order_status[4].name}">{{order_status[order.order_status-1].name}}</span>
+            </div>
+          </dd>
+        </dl>
+      </li>
+    </ul>
+    <!-- responsive order page end -->
+    <ul class="my-orders-list box-desktop">
+      <li *ngFor="let order of order" class="history_order">
+        <!-- Real Order Id -->
+        <div [ngClass]="{'order-title':true,'show':show_items == order.order_no}">
+          <span class="history_order_label" (click)="dropDown(order.order_no)"></span>
+          <div class="date-order"><label>Date</label> <span> {{ order.created_at | date: "medium"}} </span></div>
+          <div class="order-number"> <span>view order</span><a title="view order" href="">{{order.order_no}} </a> </div>
+          <div class="order-qty"> <label>Qty</label> <span>{{order.total_quantity}} item(s)</span> </div>
+          <div class="order-subtotal"> <label>Subtotal</label> <span><span
+                class="price">{{order.total_price.toFixed(2)}}
+                Tk</span> </span> </div>
+          <div class="order-payment"> <label>Payment Method</label><span>
+              <p>{{order.payment_gateway}}</p>
+            </span></div>
+          <div class="status-order">
+            <span
+              [ngClass]="{'pending1':order_status[order.order_status-1].name == order_status[0].name ,'pending2':order_status[order.order_status-1].name == order_status[1].name ,'pending3':order_status[order.order_status-1].name == order_status[2].name ,'pending4':order_status[order.order_status-1].name == order_status[3].name,'pending5':order_status[order.order_status-1].name == order_status[4].name}">{{order_status[order.order_status-1].name}}</span>
+          </div>
+        </div>
+
+        <div *ngIf="show_items == order.order_no" class="history_order_detail_content content_loading content_updated"
+          id="">
+          <div class="order-detail-history">
+            <div class="box-left">
+              <div class="box-title">Order summary </div>
+              <div class="box-content">
+                <label class="label-title">You have <span>{{order.total_quantity}} item(s) in your cart</span></label>
+                <table class="data-table linearize-table-large table-style1" summary="Items Ordered">
+                  <colgroup>
+                    <col>
+                    <col width="1">
+                    <col width="1">
+                    <col width="1">
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th class="a-center">Price</th>
+                      <th class="a-center">Qty</th>
+                      <th class="a-center">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tfoot>
+                    <tr class="subtotal">
+                      <td colspan="3" class="a-right"> Subtotal </td>
+                      <td class="last a-right"> <span class="price">{{order.sub_total_price.toFixed(2)}} TK</span> </td>
+                    </tr>
+                    <tr class="subtotal">
+                      <td colspan="3" class="a-right">Total Discount</td>
+                      <td class="last a-right"><span class="price">{{order.total_discount.toFixed(2)}} TK</span> </td>
+                    </tr>
+                    <tr class="shipping">
+                      <td colspan="3" class="a-right"> Shipping &amp; Handling </td>
+                      <td class="last a-right"><span class="price">{{order.shipping_fee}} TK</span></td>
+                    </tr>
+                    <!-- <tr class="grand_total">
+                    <td colspan="3" class="a-right"> <strong>Grand Total</strong> </td>
+                    <td class="last a-right"><strong><span class="price">{{(order.total_price).toFixed(2)}}</span></strong></td>
+                  </tr> -->
+                    <!-- <tr>
+                    <td colspan="3" class="a-right">Tax </td>
+                    <td class="last a-right"><span class="price"></span></td>
+                  </tr> -->
+                    <tr class="grand_total_incl">
+                      <td colspan="3" class="a-right"> <strong>Grand Total</strong>
+                      </td>
+                      <td class="last a-right"> <strong><span class="price">{{(order.total_price +
+                        order.shipping_fee).toFixed(2)}}</span></strong>
+                      </td>
+                    </tr>
+                  </tfoot>
+
+                  <tbody>
+                    <!-- .....................................book details start............................. -->
+                    <tr *ngFor="let item of order.order_item" class="border" id="order-item-row-439243">
+                      <td>
+                        <div class="product-image">
+                          <a href="" title="TIM WALKER: STORY TELLER"> <img id="" [src]="item.book.image_path" alt="">
+                          </a>
+                        </div>
+                        <div class="product-info">
+                          <h3 class="product-name">{{item.book.name}}</h3>
+                          <div class="sku">ISBN: {{item.book.isbn_number}} </div>
+                        </div>
+                      </td>
+                      <td class="td-price a-center" data-rwd-label="Price">
+                        <span class="price-incl-tax">
+                          <span class="cart-price">
+                            <span class="price">{{item.book.discount_type==='flat'?
+                              (item.book.sell_price-item.book.discount) :
+                              (item.book.sell_price-(item.book.sell_price*(item.book.discount/100))).toFixed(2)}} TK</span>
+                          </span>
+                        </span>
+                      </td>
+                      <td class="box-desktop2 a-center" data-rwd-label="Qty">
+                        <span class="nobr">
+                          Ordered: <strong>{{item.quantity}}</strong><br>
+                        </span>
+                      </td>
+                      <td class="subtotal a-center" data-rwd-label="Subtotal">
+                        <span class="price-incl-tax">
+                          <span class="cart-price">
+                            <span class="price">{{((item.book.discount_type==='flat'?
+                              (item.book.sell_price-item.book.discount) :
+                              item.book.sell_price-(item.book.sell_price*(item.book.discount/100))) *
+                              item.quantity).toFixed(2)}}</span>
+                          </span>
+                        </span>
+                      </td>
+                    </tr>
+                    <!-- .....................................book details end............................. -->
+
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="box-right">
+              <div class="box">
+                <div class="box-title">Shipping Address </div>
+                <div class="box-content">
+                  <address>
+                    <span class="name">{{order.shipping_name}}</span>
+                    <br>{{order.shipping_area}}<br>{{order.shipping_address}}<br>{{order.shipping_city}} ,
+                    {{order.shipping_subdistrict}}<br> Email: {{order.shipping_email}} <br> phone: {{order.shipping_phone}}
+                  </address>
+                </div>
+              </div>
+              <div class="box">
+                <div class="box-title"> Billing Address </div>
+                <div class="box-content">
+                  <address><strong style="color:green" id="invoicing-status-flag">No Invoice Needed</strong><br>
+                    <span class="name">{{order.billing_name}}</span><br>{{order.billing_address}}
+                    <br>{{order.billing_city}}<br> Email: {{order.billing_email}} <br>phone: {{order.billing_phone}}
+                  </address>
+                </div>
+              </div>
+              <div class="box">
+                <div class="box-title"> Shipping Method </div>
+                <div class="box-content">DELIVERY - Shipping fee for purchasing over 5000 BDT</div>
+              </div>
+              <div class="box box-payment">
+                <div class="box-title"> Payment Method </div>
+                <div class="box-content">
+                  <p>{{order.payment_gateway}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+
+
+
+<!-- order page movile responsive start-->
+<div *ngIf="res_order" class="my-account box-mobile">
+  <div class="page-title-mobile box-mobile">
+    <a (click)="function_res_order()" class="a-back" title="My Order" style="cursor: pointer;">
+      My Order </a>
+  </div>
+  <div class="page-title title-buttons title-icon orders">
+    <h1>Order <strong>{{res_order.order_no}}</strong></h1>
+    <div style="margin-bottom: 10px;" class="title-right">
+      <div class="date-order">
+        <span style="padding-right: 15px;margin-right:10px; border-right: 1px solid gray;"> Date : {{ res_order.created_at | date}} </span>  <span style="    font-size: 12px;display: inline-block;line-height: 22px; color: #fff;
+        padding: 3px 10px 0;
+        border-radius: 15px;
+        min-width: 100px;
+        text-align: center;"
+        [ngClass]="{'pending1':order_status[res_order.order_status-1].name == order_status[0].name ,'pending2':order_status[res_order.order_status-1].name == order_status[1].name ,'pending3':order_status[res_order.order_status-1].name == order_status[2].name ,'pending4':order_status[res_order.order_status-1].name == order_status[3].name,'pending5':order_status[res_order.order_status-1].name == order_status[4].name}">{{order_status[res_order.order_status-1].name}}</span>
+      </div>
+      <!-- <div class="status-order">
+        <span class="pending">Pending</span>
+      </div> -->
+    </div>
+  </div>
+  <div class="order-items order-details">
+
+    <div class="order-detail-view">
+      <table class="data-table table-style1 table-style1-1 table-mobile-style2" id="my-orders-table"
+        summary="Items Ordered">
+        <colgroup>
+          <col>
+          <col width="1">
+          <col width="1">
+          <col width="1">
+        </colgroup>
+        <thead>
+          <tr class="first last">
+            <th>Items</th>
+            <th class="box-mobile2 a-center">Qty</th>
+            <th class="a-center">Price</th>
+            <th class="box-desktop2 a-center">Qty</th>
+            <th class="subtotal a-center">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr *ngFor="let item of res_order.order_item"  class="border first" id="order-item-row-447452">
+            <td>
+              <div class="product-image">
+                <a href="/god-equation-the-the-quest-for-the-theory-of-everything-260957.html"
+                  title="{{item.book.name}}">
+                  <img id="product-collection-image-447452"
+                  
+                    alt="">
+                </a>
+              </div>
+              <div class="product-info">
+                <h3 class="product-name">{{item.book.name}}</h3>
+                <div class="product-author">
+                  By <a href="/kaku,_michio.html" title="KAKU, MICHIO">----------</a> </div>
+                <div class="sku">
+                  ISBN: {{item.book.isbn_number}} </div>
+                <div class="delivery">
+                  <span>3-5 Business days</span>
+                </div>
+              </div>
+            </td>
+            <td class="box-mobile2 a-center" data-rwd-label="Qty">
+              <span class="nobr">
+                Ordered: <strong>{{item.quantity}}</strong><br>
+              </span>
+            </td>
+            <td class="td-price a-center" data-rwd-label="Price">
+              <span class="price-incl-tax">
+                <span class="cart-price">
+
+                  <span class="price">{{((item.book.discount_type==='flat'?
+                    (item.book.sell_price-item.book.discount) :
+                    item.book.sell_price-(item.book.sell_price*(item.book.discount/100))) *
+                    item.quantity).toFixed(2)}} TK</span>
+                </span>
+
+
+              </span>
+            </td>
+            <!-- <td class="box-desktop2 a-center" data-rwd-label="Qty">
+              <span class="nobr">
+                Ordered: <strong>2</strong><br>
+              </span>
+            </td>
+            <td class="subtotal a-center last" data-rwd-label="Subtotal">
+              <span class="price-incl-tax">
+                <span class="cart-price">
+                  <span class="price">฿1,042.50</span>
+                </span>
+              </span>
+              <div class="discount-code">
+              </div>
+            </td> -->
+          </tr>
+
+        </tbody>
+      </table>
+      <div class="box-right">
+        <table class="data-table table-style1">
+          <tfoot>
+            <tr class="subtotal">
+              <td colspan="4" class="a-right">
+                Subtotal </td>
+              <td class="last a-right">
+                <span class="price">{{res_order.sub_total_price.toFixed(2)}} TK</span>
+              </td>
+            </tr>
+            <tr class="subtotal">
+              <td colspan="4" class="a-right">
+                Total Discount </td>
+              <td class="last a-right">
+                <span class="price">{{res_order.total_discount.toFixed(2)}} TK</span>
+              </td>
+            </tr>
+            <tr class="shipping">
+              <td colspan="4" class="a-right">
+                Shipping &amp; Handling </td>
+              <td class="last a-right">
+                <span class="price">{{order.shipping_fee}} TK</span>
+              </td>
+            </tr>
+            <tr class="grand_total_incl">
+              <td colspan="4" class="a-right">
+                <strong>Grand Total </strong>
+              </td>
+              <td class="last a-right">
+                <strong><span class="price">{{(res_order.total_price +
+                  order.shipping_fee).toFixed(2)}} TK</span></strong>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="box-left">
+        <div>
+          <div class="box-title">
+            Shipping Address </div>
+          <div class="box-content">
+            <address>
+              <span class="name">{{res_order.shipping_name}}</span>
+              <br>{{res_order.shipping_area}}<br>{{res_order.shipping_address}}<br>{{res_order.shipping_city}} ,
+              {{res_order.shipping_subdistrict}}<br> Email: {{res_order.shipping_email}} <br> phone: {{res_order.shipping_phone}}
+            </address>
+          </div>
+        </div>
+        <div>
+          <div class="box-title">
+            Billing Address </div>
+          <div class="box-content">
+            <address><strong style="color:green" id="invoicing-status-flag">No Invoice Needed</strong><br>
+              <span class="name">{{res_order.billing_name}}</span><br>{{res_order.billing_address}}
+              <br>{{res_order.billing_city}}<br> Email: {{res_order.shipping_email}} <br>phone: {{res_order.billing_phone}}
+            </address>
+          </div>
+        </div>
+        <div>
+          <div class="box-title">
+            Shipping Method </div>
+          <div class="box-content">
+            DELIVERY - Shipping fee for purchasing over 5000 BDT </div>
+        </div>
+        <div>
+          <div class="box-title">
+            Payment Method </div>
+          <div class="box-content">
+            <p>{{res_order.payment_gateway}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="buttons-set">
+      <p class="back-link"><a  (click)="function_res_order()" title="Back" style="cursor: pointer"><small>«
+          </small>Back</a></p>
+    </div>
+  </div>
+</div>
+<!-- order page movile responsive start-->
